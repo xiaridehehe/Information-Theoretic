@@ -1,0 +1,7 @@
+lambda_sem: 1.0
+lambda_con: 0.1
+lambda_red: 0.01
+lambda_comp: 1.0
+lambda_pur: 0.01
+mi_temperature: 1.0
+mi_eps: 1.0e-8
