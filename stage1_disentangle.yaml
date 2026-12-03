@@ -1,0 +1,8 @@
+shared_mode: global
+teacher_model: resnet18
+lambda_pred: 1.0
+lambda_res: 1.0
+lambda_con: 0.1
+lambda_red: 0.01
+mi_temperature: 1.0
+mi_eps: 1.0e-8

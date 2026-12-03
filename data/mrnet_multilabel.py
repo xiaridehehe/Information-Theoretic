@@ -15,7 +15,7 @@ LABEL_CODES = (1, 2, 3)
 PLANES = ("ax", "sag", "cor")
 
 
-def read_records(path):
+def read_records(path, include_labels=True):
     from openpyxl import load_workbook
 
     book = load_workbook(path, read_only=True, data_only=True)
@@ -28,13 +28,16 @@ def read_records(path):
             if row["Patient ID"] is None:
                 continue
             patient = str(row["Patient ID"]).strip().zfill(4)
-            target = ast.literal_eval(str(row["Label"]))
-            if not isinstance(target, (list, tuple)) or len(target) != 3 or any(v not in (0, 1) for v in target):
-                raise ValueError(f"Invalid label for {patient}: {target}")
+            label = row.pop("Label", None)
+            if include_labels:
+                target = ast.literal_eval(str(label))
+                if not isinstance(target, (list, tuple)) or len(target) != 3 or any(v not in (0, 1) for v in target):
+                    raise ValueError(f"Invalid label for {patient}: {target}")
+                row.update({"Label": label, "target": list(map(float, target))})
             division = str(row["Division"]).strip().lower()
             if division not in ("train", "test"):
                 raise ValueError(f"Unknown division for {patient}: {division}")
-            row.update({"Patient ID": patient, "target": list(map(float, target)), "Division": division})
+            row.update({"Patient ID": patient, "Division": division})
             records.append(row)
         return records
     finally:
@@ -54,10 +57,9 @@ def split_records(records):
     return train, val
 
 
-def otsu_background(volume):
-    """Keep the original intensities on the low-intensity side of per-slice Otsu."""
-    background = volume.copy()
-    for source, destination in zip(volume, background):
+def otsu_foreground_mask(volume):
+    mask = np.zeros(volume.shape, dtype=bool)
+    for source, destination in zip(volume, mask):
         low, high = float(source.min()), float(source.max())
         if low == high:
             continue  # A constant slice has no separable foreground.
@@ -69,12 +71,20 @@ def otsu_background(volume):
         score = np.full(255, -np.inf)
         score[valid] = ((total * moments[:-1][valid] - weights[valid] * moments[-1]) ** 2
                         / (weights[valid] * (total - weights[valid])))
-        destination[source >= edges[score.argmax() + 1]] = 0
+        destination[:] = source >= edges[score.argmax() + 1]
+    return mask
+
+
+def otsu_background(volume):
+    """Keep the original intensities on the low-intensity side of per-slice Otsu."""
+    background = volume.copy()
+    background[otsu_foreground_mask(volume)] = 0
     return background
 
 
 class MRNetDataset(Dataset):
-    def __init__(self, records, root, size=256, augment=False, degrees=10, translate=0.05, include_background=False):
+    def __init__(self, records, root, size=256, augment=False, degrees=10, translate=0.05,
+                 include_background=False, foreground_only=False):
         self.records = records
         self.size = size
         self.paths = []
@@ -83,6 +93,7 @@ class MRNetDataset(Dataset):
         self.flip = RandomHorizontalFlip()
         self.augment = augment
         self.include_background = include_background
+        self.foreground_only = foreground_only
         for row in records:
             paths = []
             for plane in PLANES:
@@ -108,6 +119,8 @@ class MRNetDataset(Dataset):
             depth = len(volume)
             if self.include_background:
                 volume = np.concatenate((volume, otsu_background(volume)))
+            elif self.foreground_only:
+                volume *= otsu_foreground_mask(volume)
             x = torch.from_numpy(volume).div_(255)
             if x.shape[-2:] != (self.size, self.size):
                 x = torch.nn.functional.interpolate(
@@ -121,6 +134,6 @@ class MRNetDataset(Dataset):
             if self.include_background:
                 backgrounds.append(rgb[depth:])
         row = self.records[index]
-        exam = views, torch.tensor(row["target"], dtype=torch.float32), row["Patient ID"]
+        exam = views, torch.tensor(row.get("target", []), dtype=torch.float32), row["Patient ID"]
         return (*exam, backgrounds) if self.include_background else exam
 

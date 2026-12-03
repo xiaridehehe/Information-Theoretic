@@ -21,16 +21,13 @@ def freeze_batch_norm(encoders):
             module.train(training)
 
 
-class Stage1Model(nn.Module):
+class ViewEncoders(nn.Module):
     """Packed exam inference with per-view features in PLANES order."""
 
     def __init__(self, pretrained=True):
         super().__init__()
         self.shared_encoders = nn.ModuleDict({plane: make_backbone(pretrained) for plane in PLANES})
         self.specific_encoders = nn.ModuleDict({plane: make_backbone(pretrained) for plane in PLANES})
-        self.shared_fusion = nn.Sequential(nn.Linear(1536, 512), nn.ReLU(), nn.Linear(512, 512))
-        self.shared_classifier = nn.Linear(512, 3)
-        self.complement = nn.Sequential(nn.Linear(1536, 512), nn.ReLU(), nn.Linear(512, 3))
         self.register_buffer("mean", torch.tensor([0.485, 0.456, 0.406])[None, :, None, None])
         self.register_buffer("std", torch.tensor([0.229, 0.224, 0.225])[None, :, None, None])
 
@@ -44,6 +41,13 @@ class Stage1Model(nn.Module):
             plane: self._encode_plane(encoders[plane], views[i::3], counts[i::3])
             for i, plane in enumerate(PLANES)
         }
+
+class Stage1Model(ViewEncoders):
+    def __init__(self, pretrained=True):
+        super().__init__(pretrained)
+        self.shared_fusion = nn.Sequential(nn.Linear(1536, 512), nn.ReLU(), nn.Linear(512, 512))
+        self.shared_classifier = nn.Linear(512, 3)
+        self.complement = nn.Sequential(nn.Linear(1536, 512), nn.ReLU(), nn.Linear(512, 3))
 
     def forward(self, slices, counts, background=None):
         shared = self._by_plane(slices, counts, self.shared_encoders)
@@ -76,25 +80,32 @@ def mutual_information(x, z, temperature, eps):
         return (joint * (joint.clamp_min(eps).log() - independent.clamp_min(eps).log())).sum()
 
 
-def stage1_losses(output, target, config):
-    losses = dict.fromkeys(LOSS_KEYS, target.new_zeros(()))
-
+def information_losses(shared, specific, config):
     def mi(x, z):
         return mutual_information(x, z, config["mi_temperature"], config["mi_eps"])
 
-    shared, specific = output["shared"], output["specific"]
     a, b, c = shared.values()
-    if config["lambda_sem"]:
-        losses["semantic"] = F.binary_cross_entropy_with_logits(output["base_logits"], target)
+    losses = dict.fromkeys(("consensus", "redundancy"), a.new_zeros(()))
     if config["lambda_con"]:
         losses["consensus"] = -(mi(a, b) + mi(a, c) + mi(b, c)) / 3
     if config["lambda_red"]:
         losses["redundancy"] = sum(mi(shared[v], specific[v]) for v in PLANES) / 3
+    return losses
+
+
+def stage1_losses(output, target, config):
+    losses = dict.fromkeys(LOSS_KEYS, target.new_zeros(()))
+    shared, specific = output["shared"], output["specific"]
+    if config["lambda_sem"]:
+        losses["semantic"] = F.binary_cross_entropy_with_logits(output["base_logits"], target)
+    losses.update(information_losses(shared, specific, config))
     if config["lambda_comp"]:
         losses["complement"] = F.binary_cross_entropy_with_logits(output["final_logits"], target)
     if config["lambda_pur"]:
         bg = output["background"]
-        losses["purification"] = sum(mi(branch[v], bg[v]) for branch in (shared, specific)
-                                     for v in PLANES) / 6
+        losses["purification"] = sum(
+            mutual_information(branch[v], bg[v], config["mi_temperature"], config["mi_eps"])
+            for branch in (shared, specific) for v in PLANES
+        ) / 6
     weighted = {name: value * config[f"lambda_{LOSS_KEYS[name]}"] for name, value in losses.items()}
     return sum(weighted.values()), losses, weighted
