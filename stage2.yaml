@@ -1,0 +1,15 @@
+lambda_cls: 1.0
+lambda_anchor: 0.1
+lambda_rank: 0.1
+ranking_margin: 0.2
+ridge_gamma: 0.001
+prototype_samples: 5
+eps: 1.0e-8
+learning_rate: 1.0e-4
+epochs: 100
+freeze_stage1: true
+batch_size: 64
+feature_batch_size: 1
+workers: 2
+seed: 42
+backbone_learning_rate: 1.0e-5

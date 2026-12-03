@@ -1,6 +1,7 @@
 import argparse
 import csv
 import math
+import shutil
 from collections import defaultdict
 from pathlib import Path
 
@@ -126,11 +127,22 @@ def main():
     parser.add_argument("--translate", type=float, default=0.05)
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--no-pretrained", action="store_true", help="Use random weights for smoke testing")
-    parser.add_argument("--evaluate", type=Path, help="Evaluate a stage-1 checkpoint")
+    checkpoint_args = parser.add_mutually_exclusive_group()
+    checkpoint_args.add_argument("--evaluate", type=Path, help="Evaluate a stage-1 checkpoint")
+    checkpoint_args.add_argument("--resume", type=Path, help="Continue from a saved epoch into a new output directory")
     args = parser.parse_args()
     if min(args.batch_size, args.epochs, args.size) < 1 or args.workers < 0:
         parser.error("epochs, batch-size and size must be positive and workers nonnegative")
-    checkpoint = torch.load(args.evaluate, map_location="cpu", weights_only=True) if args.evaluate else None
+    checkpoint_path = args.evaluate or args.resume
+    checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True) if checkpoint_path else None
+    completed = checkpoint["epoch"] if args.resume else 0
+    if args.resume:
+        if not {"optimizer", "scheduler"} <= checkpoint.keys():
+            parser.error("--resume requires Adam and scheduler states")
+        if args.epochs != checkpoint["scheduler"]["T_max"] or args.epochs <= completed:
+            parser.error("--epochs must match the saved cosine schedule and exceed the completed epoch")
+        if any((args.output / name).exists() for name in ("metrics.csv", "last.pt", "best.pt")):
+            parser.error("--resume requires a fresh --output directory")
     defaults = yaml.safe_load(DEFAULT_CONFIG.read_text(encoding="utf-8"))
     config = checkpoint["config"] if checkpoint else defaults
     if args.config:
@@ -164,29 +176,42 @@ def main():
     model = Stage1Model(pretrained=not (checkpoint or args.no_pretrained)).to(device)
     if checkpoint:
         model.load_state_dict(checkpoint["model"])
-    else:
+    if not args.evaluate:
         train_loader = make_loader(train, True)
         optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
         scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
 
-    args.output.mkdir(parents=True, exist_ok=True)
+        if args.resume:
+            optimizer.load_state_dict(checkpoint["optimizer"])
+            scheduler.load_state_dict(checkpoint["scheduler"])
+
     best = float("-inf")
+    prior_best = args.resume.with_name("best.pt") if args.resume else None
+    if prior_best and prior_best.is_file():
+        previous = torch.load(prior_best, map_location="cpu", weights_only=True)
+        score = previous["validation"]["auc/final/Mean AUC"]
+        if score is not None:
+            best = score
+        del previous
+    args.output.mkdir(parents=True, exist_ok=True)
     with (args.output / "metrics.csv").open("x", newline="", encoding="utf-8") as file, SummaryWriter(
         log_dir=str(args.output / "tensorboard")
     ) as tb:
         writer = csv.writer(file)
         writer.writerow(["epoch", "split", "metric", "value"])
 
-        epochs = checkpoint["epoch"] if checkpoint else args.epochs
-        for epoch in ([epochs] if checkpoint else range(1, epochs + 1)):
-            if not checkpoint:
+        if prior_best and prior_best.is_file():
+            shutil.copy2(prior_best, args.output / "best.pt")
+        epochs = checkpoint["epoch"] if args.evaluate else args.epochs
+        for epoch in ([epochs] if args.evaluate else range(completed + 1, epochs + 1)):
+            if not args.evaluate:
                 training = run_epoch(model, train_loader, device, config, epoch, epochs, optimizer)
                 write_metrics(writer, tb, training, "train", epoch)
             validation = run_epoch(model, val_loader, device, config, epoch, epochs)
             write_metrics(writer, tb, validation, "validation", epoch)
             file.flush()
             tb.flush()
-            if checkpoint:
+            if args.evaluate:
                 break
             scheduler.step()
             state = dict(model=model.state_dict(), config=config, size=size, epoch=epoch,
