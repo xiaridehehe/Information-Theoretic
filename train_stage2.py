@@ -16,12 +16,43 @@ from torch.utils.tensorboard import SummaryWriter
 from data.mrnet_multilabel import DEFAULT_DATA_ROOT, MRNetDataset, read_records, split_records
 from data.packed_views import collate_packed_views
 from stage1 import Stage1Model
+from stage1_disentangle import DisentangleModel
 from stage2 import Stage2Model, fit_anchors, frozen_features, stage2_losses
 from train_stage1 import DISEASES, auc_by_label, format_score, write_metrics
 
 PLANES = ("ax", "cor", "sag")
 DIRECT_EXPERIMENTS = ("specific_only", "shared_concat")
 DEFAULT_CONFIG = Path(__file__).with_name("stage2.yaml")
+
+
+class DisentangleAdapter(DisentangleModel):
+    """Add a fresh downstream classifier to a label-free checkpoint."""
+
+    def __init__(self, checkpoint, load_weights=True, imagenet=False):
+        config = checkpoint["config"]
+        super().__init__(config["shared_mode"], config["teacher_model"], pretrained=imagenet)
+        if load_weights:
+            self.load_state_dict(checkpoint["model"])
+        self.shared_classifier = torch.nn.Linear(512, len(DISEASES))
+
+    def encode_shared(self, slices, counts):
+        views = self._by_plane(slices, counts, self.shared_encoders)
+        fused = [self.fusions[key](torch.cat([views[plane] for plane in group], dim=1))
+                 for key, group in self.groups.items()]
+        return torch.stack(fused).mean(dim=0)
+
+    def forward(self, slices, counts):
+        shared = self.encode_shared(slices, counts)
+        specific = self._by_plane(slices, counts, self.specific_encoders)
+        base = self.shared_classifier(shared)
+        return dict(global_shared=shared, specific=specific, base_logits=base,
+                    final_logits=torch.full_like(base, float("nan")))
+
+
+def optional_auc(labels, scores):
+    if scores.isnan().all():
+        return dict.fromkeys((*DISEASES, "Mean AUC"))
+    return auc_by_label(labels.numpy(), scores.numpy())
 
 
 def read_config(path, parser):
@@ -65,8 +96,11 @@ def online_features(stage1, loader, device, patients, reference=None, shared_onl
         indices = torch.tensor([id_to_index[patient] for patient in ids])
         comparison = reference[indices] if reference is not None else None
         if shared_only:
-            views = stage1._by_plane(slices.to(device), counts, stage1.shared_encoders)
-            shared = stage1.shared_fusion(torch.cat(tuple(views.values()), dim=1))
+            if isinstance(stage1, DisentangleAdapter):
+                shared = stage1.encode_shared(slices.to(device), counts)
+            else:
+                views = stage1._by_plane(slices.to(device), counts, stage1.shared_encoders)
+                shared = stage1.shared_fusion(torch.cat(tuple(views.values()), dim=1))
             yield shared, None, stage1.shared_classifier(shared), comparison, labels, indices
             continue
         output = stage1(slices.to(device), counts)
@@ -127,13 +161,15 @@ def run_epoch(model, loader, patients, device, config, split, epoch, output_dir,
     print("  Epoch losses")
     for key in totals:
         print(f"    {key:32} {metrics[key]:.6g}")
-    aucs = {key: auc_by_label(y.numpy(), scores.numpy())
+    if model is not None and model.classification in DIRECT_EXPERIMENTS and previous.isnan().all():
+        base = torch.full_like(base, float("nan"))
+    aucs = {key: optional_auc(y, scores)
             for key, scores in (("shared", base), ("stage1_final", previous), ("final", final))}
     print(f'{"Disease":16} {"Shared AUC":>10} {"Stage1 AUC":>10} {"Final AUC":>10} {"Delta AUC":>10} {"vs Stage1":>10}')
     for name, auc in aucs["final"].items():
         shared, previous = aucs["shared"][name], aucs["stage1_final"][name]
-        delta = None if auc is None else auc - shared
-        improvement = None if auc is None else auc - previous
+        delta = None if auc is None or shared is None else auc - shared
+        improvement = None if auc is None or previous is None else auc - previous
         print(f"{name:16} " + " ".join(f"{format_score(v, signed=i >= 3):>10}"
                                        for i, v in enumerate((shared, previous, auc, delta, improvement))))
         for key, value in zip(("shared", "stage1_final", "final", "delta", "vs_stage1"),
@@ -178,10 +214,15 @@ def prototype_metrics(model, output_dir, epoch):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--experiment", choices=("imagenet", "frozen", "finetune", "finetune_softmax", "shared_only", *DIRECT_EXPERIMENTS))
+    parser.add_argument("--experiment", choices=("imagenet", "frozen", "finetune", "finetune_softmax", "residual_cosine", "shared_only", *DIRECT_EXPERIMENTS))
     parser.add_argument("--gate-mode", choices=("dot", "cosine", "ones"),
                         help="View weighting for the two direct-classification experiments")
     parser.add_argument("--stage1-checkpoint", type=Path)
+    initialization = parser.add_mutually_exclusive_group()
+    initialization.add_argument("--imagenet-only", action="store_true",
+                                help="Initialize encoders from ImageNet and skip Stage 1 weights")
+    initialization.add_argument("--from-scratch", action="store_true",
+                        help="Randomly initialize the encoders and fusion using the Stage 1 architecture metadata")
     parser.add_argument("--size", type=int, default=256, help="ImageNet experiment input size")
     parser.add_argument("--data-root", type=Path, default=DEFAULT_DATA_ROOT)
     parser.add_argument("--metadata", type=Path)
@@ -201,7 +242,7 @@ def main():
     shared_only = experiment == "shared_only"
     if args.gate_mode and not direct:
         parser.error("--gate-mode applies to specific_only and shared_concat")
-    default_gate = "cosine" if direct else "dot"
+    default_gate = "cosine" if direct or experiment == "residual_cosine" else "dot"
     if experiment == "finetune_softmax":
         default_gate = "sigmoid_softmax"
     gate_mode = saved.get("gate_mode", default_gate) if saved else (args.gate_mode or default_gate)
@@ -225,14 +266,30 @@ def main():
     config["freeze_stage1"] = experiment == "frozen"
     if shared_only:
         config.update(lambda_anchor=0.0, lambda_rank=0.0)
-    stage1 = Stage1Model(pretrained=experiment == "imagenet" and not saved)
-    size = saved.get("size", args.size) if saved else args.size
-    if args.stage1_checkpoint:
-        checkpoint = torch.load(args.stage1_checkpoint, map_location="cpu", weights_only=True)
-        size = checkpoint["size"]
-        if experiment != "imagenet":
+    checkpoint = (torch.load(args.stage1_checkpoint, map_location="cpu", weights_only=True)
+                  if args.stage1_checkpoint else None)
+    label_free = checkpoint is not None and "shared_mode" in checkpoint.get("config", {})
+    if label_free and experiment not in (*DIRECT_EXPERIMENTS, "shared_only", "residual_cosine"):
+        parser.error("label-free checkpoints support shared_only, specific_only, shared_concat and residual_cosine")
+    size = checkpoint["size"] if checkpoint else (saved.get("size", args.size) if saved else args.size)
+    from_scratch = saved.get("from_scratch", False) if saved else args.from_scratch
+    if args.from_scratch and saved and not from_scratch:
+        parser.error("--from-scratch does not match the saved experiment")
+    if from_scratch and (not label_free or experiment not in ("shared_concat", "residual_cosine")):
+        parser.error("--from-scratch requires a label-free checkpoint and shared_concat or residual_cosine")
+    imagenet_only = saved.get("imagenet_only", False) if saved else args.imagenet_only
+    if args.imagenet_only and saved and not imagenet_only:
+        parser.error("--imagenet-only does not match the saved experiment")
+    if imagenet_only and (not label_free or experiment not in ("shared_concat", "residual_cosine")):
+        parser.error("--imagenet-only requires a label-free checkpoint and shared_concat or residual_cosine")
+    if label_free:
+        stage1 = DisentangleAdapter(checkpoint, load_weights=not (from_scratch or imagenet_only or saved),
+                                    imagenet=imagenet_only and saved is None)
+    else:
+        stage1 = Stage1Model(pretrained=experiment == "imagenet" and not saved)
+        if checkpoint and experiment != "imagenet":
             stage1.load_state_dict(checkpoint["model"])
-        del checkpoint
+    del checkpoint
     if experiment == "imagenet" and not saved:
         for module in (stage1.shared_classifier, stage1.complement):
             for parameter in module.parameters():
@@ -253,7 +310,7 @@ def main():
     print("Extracting frozen evaluation features", flush=True)
     val_set, val_ids = cache_split(stage1, val_records, args.data_root, size, config, device)
     reference = val_set.tensors[3]
-    if args.stage1_checkpoint and (experiment == "imagenet" or (experiment != "frozen" and saved)):
+    if not label_free and args.stage1_checkpoint and (experiment == "imagenet" or (experiment != "frozen" and saved)):
         baseline = Stage1Model(pretrained=False)
         checkpoint = torch.load(args.stage1_checkpoint, map_location="cpu", weights_only=True)
         baseline.load_state_dict(checkpoint["model"])
@@ -272,7 +329,11 @@ def main():
     tuning = not config["freeze_stage1"] and saved is None
     if tuning:
         stage1.requires_grad_(True)
-        stage1.complement.requires_grad_(False)
+        if label_free:
+            stage1.predictors.requires_grad_(False)
+            stage1.residual_predictors.requires_grad_(False)
+        else:
+            stage1.complement.requires_grad_(False)
         if direct:
             stage1.shared_classifier.requires_grad_(False)
         if shared_only:
@@ -334,7 +395,8 @@ def main():
                 state = dict(model={} if shared_only else model.state_dict(), stage1_sha256=fingerprint, epoch=epoch,
                              config=config, validation=val, planes=PLANES, classes=DISEASES,
                              optimizer=optimizer.state_dict(), scheduler=scheduler.state_dict(),
-                             experiment=experiment, size=size, gate_mode=gate_mode)
+                             experiment=experiment, size=size, gate_mode=gate_mode,
+                             from_scratch=from_scratch, imagenet_only=imagenet_only)
                 if experiment != "frozen":
                     state["backbone"] = stage1.state_dict()
                 torch.save(state, args.output / "last.pt")
@@ -346,3 +408,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
