@@ -160,7 +160,7 @@ def evaluate_probes(model, args, metadata, device, output):
             print("  ".join(f"{value:>14}" for value in row))
 
 
-def main():
+def main(grouped_holdout=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path)
     parser.add_argument("--shared-mode", choices=("global", "pairwise"))
@@ -222,8 +222,13 @@ def main():
         parser.error(f"need at least {2 * minimum} training exams for the holdout")
     count = min(len(train) - minimum, max(minimum, round(len(train) * args.validation_fraction)))
     order = torch.randperm(len(train), generator=torch.Generator().manual_seed(args.seed)).tolist()
-    fit = [train[i] for i in order[count:]]
-    validation = [train[i] for i in order[:count]]
+    if grouped_holdout is None:
+        fit = [train[i] for i in order[count:]]
+        validation = [train[i] for i in order[:count]]
+    else:
+        fit, validation = grouped_holdout(train, order, count)
+        if min(len(fit), len(validation)) < minimum:
+            parser.error("grouped holdout does not have enough exams")
     args.output.mkdir(parents=True, exist_ok=True)
     with (args.output / "metrics.csv").open("x", newline="", encoding="utf-8") as file:
         references = reference_cache(args, train, config["teacher_model"], device)
