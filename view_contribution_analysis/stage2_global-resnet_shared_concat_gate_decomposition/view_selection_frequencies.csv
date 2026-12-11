@@ -1,0 +1,55 @@
+disease,group,extreme,view,n,exact_unique_count,exact_unique_frequency,separated_winner_count,separated_winner_frequency,exact_tie_member_count,near_nonexact_member_count,exact_tie_patients,near_nonexact_patients,all_exactly_equal,all_near_equal
+Abnormal,all,highest,ax,120,1,0.008333333333333333,0,0.0,0,31,0,120,0,31
+Abnormal,all,highest,cor,120,39,0.325,0,0.0,0,120,0,120,0,31
+Abnormal,all,highest,sag,120,80,0.6666666666666666,0,0.0,0,120,0,120,0,31
+Abnormal,all,lowest,ax,120,109,0.9083333333333333,77,0.6416666666666667,0,43,0,43,0,31
+Abnormal,all,lowest,cor,120,11,0.09166666666666666,0,0.0,0,42,0,43,0,31
+Abnormal,all,lowest,sag,120,0,0.0,0,0.0,0,32,0,43,0,31
+Abnormal,positive,highest,ax,95,0,0.0,0,0.0,0,15,0,95,0,15
+Abnormal,positive,highest,cor,95,38,0.4,0,0.0,0,95,0,95,0,15
+Abnormal,positive,highest,sag,95,57,0.6,0,0.0,0,95,0,95,0,15
+Abnormal,positive,lowest,ax,95,92,0.968421052631579,72,0.7578947368421053,0,23,0,23,0,15
+Abnormal,positive,lowest,cor,95,3,0.031578947368421054,0,0.0,0,22,0,23,0,15
+Abnormal,positive,lowest,sag,95,0,0.0,0,0.0,0,16,0,23,0,15
+Abnormal,negative,highest,ax,25,1,0.04,0,0.0,0,16,0,25,0,16
+Abnormal,negative,highest,cor,25,1,0.04,0,0.0,0,25,0,25,0,16
+Abnormal,negative,highest,sag,25,23,0.92,0,0.0,0,25,0,25,0,16
+Abnormal,negative,lowest,ax,25,17,0.68,5,0.2,0,20,0,20,0,16
+Abnormal,negative,lowest,cor,25,8,0.32,0,0.0,0,20,0,20,0,16
+Abnormal,negative,lowest,sag,25,0,0.0,0,0.0,0,16,0,20,0,16
+ACL Tear,all,highest,ax,120,76,0.6333333333333333,0,0.0,0,116,0,120,0,115
+ACL Tear,all,highest,cor,120,30,0.25,0,0.0,0,120,0,120,0,115
+ACL Tear,all,highest,sag,120,14,0.11666666666666667,0,0.0,0,119,0,120,0,115
+ACL Tear,all,lowest,ax,120,31,0.25833333333333336,3,0.025,0,116,0,117,0,115
+ACL Tear,all,lowest,cor,120,26,0.21666666666666667,0,0.0,0,117,0,117,0,115
+ACL Tear,all,lowest,sag,120,63,0.525,0,0.0,0,116,0,117,0,115
+ACL Tear,positive,highest,ax,54,20,0.37037037037037035,0,0.0,0,50,0,54,0,50
+ACL Tear,positive,highest,cor,54,20,0.37037037037037035,0,0.0,0,54,0,54,0,50
+ACL Tear,positive,highest,sag,54,14,0.25925925925925924,0,0.0,0,54,0,54,0,50
+ACL Tear,positive,lowest,ax,54,30,0.5555555555555556,3,0.05555555555555555,0,51,0,51,0,50
+ACL Tear,positive,lowest,cor,54,11,0.2037037037037037,0,0.0,0,51,0,51,0,50
+ACL Tear,positive,lowest,sag,54,13,0.24074074074074073,0,0.0,0,50,0,51,0,50
+ACL Tear,negative,highest,ax,66,56,0.8484848484848485,0,0.0,0,66,0,66,0,65
+ACL Tear,negative,highest,cor,66,10,0.15151515151515152,0,0.0,0,66,0,66,0,65
+ACL Tear,negative,highest,sag,66,0,0.0,0,0.0,0,65,0,66,0,65
+ACL Tear,negative,lowest,ax,66,1,0.015151515151515152,0,0.0,0,65,0,66,0,65
+ACL Tear,negative,lowest,cor,66,15,0.22727272727272727,0,0.0,0,66,0,66,0,65
+ACL Tear,negative,lowest,sag,66,50,0.7575757575757576,0,0.0,0,66,0,66,0,65
+Meniscus Tear,all,highest,ax,120,2,0.016666666666666666,0,0.0,0,27,0,119,0,27
+Meniscus Tear,all,highest,cor,120,40,0.3333333333333333,0,0.0,0,119,0,119,0,27
+Meniscus Tear,all,highest,sag,120,78,0.65,1,0.008333333333333333,0,119,0,119,0,27
+Meniscus Tear,all,lowest,ax,120,109,0.9083333333333333,79,0.6583333333333333,0,41,0,41,0,27
+Meniscus Tear,all,lowest,cor,120,11,0.09166666666666666,0,0.0,0,40,0,41,0,27
+Meniscus Tear,all,lowest,sag,120,0,0.0,0,0.0,0,28,0,41,0,27
+Meniscus Tear,positive,highest,ax,52,0,0.0,0,0.0,0,4,0,51,0,4
+Meniscus Tear,positive,highest,cor,52,29,0.5576923076923077,0,0.0,0,51,0,51,0,4
+Meniscus Tear,positive,highest,sag,52,23,0.4423076923076923,1,0.019230769230769232,0,51,0,51,0,4
+Meniscus Tear,positive,lowest,ax,52,51,0.9807692307692307,45,0.8653846153846154,0,7,0,7,0,4
+Meniscus Tear,positive,lowest,cor,52,1,0.019230769230769232,0,0.0,0,6,0,7,0,4
+Meniscus Tear,positive,lowest,sag,52,0,0.0,0,0.0,0,5,0,7,0,4
+Meniscus Tear,negative,highest,ax,68,2,0.029411764705882353,0,0.0,0,23,0,68,0,23
+Meniscus Tear,negative,highest,cor,68,11,0.16176470588235295,0,0.0,0,68,0,68,0,23
+Meniscus Tear,negative,highest,sag,68,55,0.8088235294117647,0,0.0,0,68,0,68,0,23
+Meniscus Tear,negative,lowest,ax,68,58,0.8529411764705882,34,0.5,0,34,0,34,0,23
+Meniscus Tear,negative,lowest,cor,68,10,0.14705882352941177,0,0.0,0,34,0,34,0,23
+Meniscus Tear,negative,lowest,sag,68,0,0.0,0,0.0,0,23,0,34,0,23

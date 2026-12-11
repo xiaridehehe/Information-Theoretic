@@ -1,0 +1,1801 @@
+patient,disease,label,metric,spearman,kendall,weight_all_equal,contribution_all_equal,weight_max_tied,contribution_max_tied
+1130,Abnormal,0,all,0.5,0.33333333333333337,False,False,False,False
+1130,Abnormal,0,specific,0.5,0.33333333333333337,False,False,False,False
+1130,Abnormal,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1130,Abnormal,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1130,Abnormal,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1130,ACL Tear,0,all,0.0,0.0,False,False,False,False
+1130,ACL Tear,0,specific,0.0,0.0,False,False,False,False
+1130,ACL Tear,0,ungated,0.0,0.0,False,False,False,False
+1130,ACL Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1130,ACL Tear,0,forced_equal_gate_contribution,0.0,0.0,False,False,False,False
+1130,Meniscus Tear,0,all,0.0,0.0,False,False,False,False
+1130,Meniscus Tear,0,specific,,,False,True,False,True
+1130,Meniscus Tear,0,ungated,,,False,True,False,True
+1130,Meniscus Tear,0,shapley,,,False,True,False,True
+1130,Meniscus Tear,0,forced_equal_gate_contribution,,,False,True,False,True
+1131,Abnormal,0,all,1.0,1.0,False,False,False,False
+1131,Abnormal,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1131,Abnormal,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1131,Abnormal,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1131,Abnormal,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1131,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1131,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1131,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1131,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1131,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1131,Meniscus Tear,0,all,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1131,Meniscus Tear,0,specific,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1131,Meniscus Tear,0,ungated,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1131,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1131,Meniscus Tear,0,forced_equal_gate_contribution,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1132,Abnormal,0,all,-1.0,-1.0,False,False,False,False
+1132,Abnormal,0,specific,-1.0,-1.0,False,False,False,False
+1132,Abnormal,0,ungated,-1.0,-1.0,False,False,False,False
+1132,Abnormal,0,shapley,-1.0,-1.0,False,False,False,False
+1132,Abnormal,0,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1132,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1132,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1132,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1132,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1132,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1132,Meniscus Tear,0,all,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1132,Meniscus Tear,0,specific,,,False,True,False,True
+1132,Meniscus Tear,0,ungated,,,False,True,False,True
+1132,Meniscus Tear,0,shapley,,,False,True,False,True
+1132,Meniscus Tear,0,forced_equal_gate_contribution,,,False,True,False,True
+1133,Abnormal,0,all,0.5,0.33333333333333337,False,False,False,False
+1133,Abnormal,0,specific,0.5,0.33333333333333337,False,False,False,False
+1133,Abnormal,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1133,Abnormal,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1133,Abnormal,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1133,ACL Tear,0,all,0.0,0.0,False,False,False,False
+1133,ACL Tear,0,specific,0.0,0.0,False,False,False,False
+1133,ACL Tear,0,ungated,0.0,0.0,False,False,False,False
+1133,ACL Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1133,ACL Tear,0,forced_equal_gate_contribution,0.0,0.0,False,False,False,False
+1133,Meniscus Tear,0,all,0.0,0.0,False,False,False,False
+1133,Meniscus Tear,0,specific,,,False,True,False,True
+1133,Meniscus Tear,0,ungated,,,False,True,False,True
+1133,Meniscus Tear,0,shapley,,,False,True,False,True
+1133,Meniscus Tear,0,forced_equal_gate_contribution,,,False,True,False,True
+1134,Abnormal,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1134,Abnormal,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1134,Abnormal,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1134,Abnormal,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1134,Abnormal,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1134,ACL Tear,0,all,1.0,1.0,False,False,False,False
+1134,ACL Tear,0,specific,1.0,1.0,False,False,False,False
+1134,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1134,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1134,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1134,Meniscus Tear,0,all,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1134,Meniscus Tear,0,specific,,,False,True,False,True
+1134,Meniscus Tear,0,ungated,,,False,True,False,True
+1134,Meniscus Tear,0,shapley,,,False,True,False,True
+1134,Meniscus Tear,0,forced_equal_gate_contribution,,,False,True,False,True
+1135,Abnormal,0,all,0.5,0.33333333333333337,False,False,False,False
+1135,Abnormal,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1135,Abnormal,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1135,Abnormal,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1135,Abnormal,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1135,ACL Tear,0,all,0.5,0.33333333333333337,False,False,False,False
+1135,ACL Tear,0,specific,0.5,0.33333333333333337,False,False,False,False
+1135,ACL Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1135,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1135,ACL Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1135,Meniscus Tear,0,all,-1.0,-1.0,False,False,False,False
+1135,Meniscus Tear,0,specific,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1135,Meniscus Tear,0,ungated,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1135,Meniscus Tear,0,shapley,-1.0,-1.0,False,False,False,False
+1135,Meniscus Tear,0,forced_equal_gate_contribution,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1136,Abnormal,0,all,0.5,0.33333333333333337,False,False,False,False
+1136,Abnormal,0,specific,0.5,0.33333333333333337,False,False,False,False
+1136,Abnormal,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1136,Abnormal,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1136,Abnormal,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1136,ACL Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1136,ACL Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1136,ACL Tear,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1136,ACL Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1136,ACL Tear,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1136,Meniscus Tear,0,all,0.5,0.33333333333333337,False,False,False,False
+1136,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1136,Meniscus Tear,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1136,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1136,Meniscus Tear,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1137,Abnormal,0,all,0.5,0.33333333333333337,False,False,False,False
+1137,Abnormal,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1137,Abnormal,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1137,Abnormal,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1137,Abnormal,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1137,ACL Tear,0,all,0.5,0.33333333333333337,False,False,False,False
+1137,ACL Tear,0,specific,0.5,0.33333333333333337,False,False,False,False
+1137,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1137,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1137,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1137,Meniscus Tear,0,all,-1.0,-1.0,False,False,False,False
+1137,Meniscus Tear,0,specific,-1.0,-1.0,False,False,False,False
+1137,Meniscus Tear,0,ungated,-1.0,-1.0,False,False,False,False
+1137,Meniscus Tear,0,shapley,-1.0,-1.0,False,False,False,False
+1137,Meniscus Tear,0,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1138,Abnormal,0,all,0.5,0.33333333333333337,False,False,False,False
+1138,Abnormal,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1138,Abnormal,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1138,Abnormal,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1138,Abnormal,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1138,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1138,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1138,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1138,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1138,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1138,Meniscus Tear,0,all,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1138,Meniscus Tear,0,specific,,,False,True,False,True
+1138,Meniscus Tear,0,ungated,,,False,True,False,True
+1138,Meniscus Tear,0,shapley,,,False,True,False,True
+1138,Meniscus Tear,0,forced_equal_gate_contribution,,,False,True,False,True
+1139,Abnormal,0,all,0.5,0.33333333333333337,False,False,False,False
+1139,Abnormal,0,specific,0.5,0.33333333333333337,False,False,False,False
+1139,Abnormal,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1139,Abnormal,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1139,Abnormal,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1139,ACL Tear,0,all,0.0,0.0,False,False,False,False
+1139,ACL Tear,0,specific,0.0,0.0,False,False,False,False
+1139,ACL Tear,0,ungated,0.0,0.0,False,False,False,False
+1139,ACL Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1139,ACL Tear,0,forced_equal_gate_contribution,0.0,0.0,False,False,False,False
+1139,Meniscus Tear,0,all,0.0,0.0,False,False,False,False
+1139,Meniscus Tear,0,specific,,,False,True,False,True
+1139,Meniscus Tear,0,ungated,,,False,True,False,True
+1139,Meniscus Tear,0,shapley,,,False,True,False,True
+1139,Meniscus Tear,0,forced_equal_gate_contribution,,,False,True,False,True
+1140,Abnormal,0,all,0.5,0.33333333333333337,False,False,False,False
+1140,Abnormal,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1140,Abnormal,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1140,Abnormal,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1140,Abnormal,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1140,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1140,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1140,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1140,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1140,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1140,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1140,Meniscus Tear,0,specific,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1140,Meniscus Tear,0,ungated,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1140,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1140,Meniscus Tear,0,forced_equal_gate_contribution,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1141,Abnormal,0,all,0.5,0.33333333333333337,False,False,False,False
+1141,Abnormal,0,specific,-1.0,-1.0,False,False,False,False
+1141,Abnormal,0,ungated,-1.0,-1.0,False,False,False,False
+1141,Abnormal,0,shapley,-1.0,-1.0,False,False,False,False
+1141,Abnormal,0,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1141,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1141,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1141,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1141,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1141,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1141,Meniscus Tear,0,all,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1141,Meniscus Tear,0,specific,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1141,Meniscus Tear,0,ungated,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1141,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1141,Meniscus Tear,0,forced_equal_gate_contribution,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1142,Abnormal,0,all,1.0,1.0,False,False,False,False
+1142,Abnormal,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1142,Abnormal,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1142,Abnormal,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1142,Abnormal,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1142,ACL Tear,0,all,0.5,0.33333333333333337,False,False,False,False
+1142,ACL Tear,0,specific,0.5,0.33333333333333337,False,False,False,False
+1142,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1142,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1142,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1142,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1142,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1142,Meniscus Tear,0,ungated,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1142,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1142,Meniscus Tear,0,forced_equal_gate_contribution,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1143,Abnormal,0,all,1.0,1.0,False,False,False,False
+1143,Abnormal,0,specific,0.5,0.33333333333333337,False,False,False,False
+1143,Abnormal,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1143,Abnormal,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1143,Abnormal,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1143,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1143,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1143,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1143,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1143,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1143,Meniscus Tear,0,all,0.0,0.0,False,False,False,False
+1143,Meniscus Tear,0,specific,,,False,True,False,True
+1143,Meniscus Tear,0,ungated,,,False,True,False,True
+1143,Meniscus Tear,0,shapley,,,False,True,False,True
+1143,Meniscus Tear,0,forced_equal_gate_contribution,,,False,True,False,True
+1144,Abnormal,0,all,0.5,0.33333333333333337,False,False,False,False
+1144,Abnormal,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1144,Abnormal,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1144,Abnormal,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1144,Abnormal,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1144,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1144,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1144,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1144,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1144,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1144,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1144,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1144,Meniscus Tear,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1144,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1144,Meniscus Tear,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1145,Abnormal,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1145,Abnormal,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1145,Abnormal,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1145,Abnormal,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1145,Abnormal,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1145,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1145,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1145,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1145,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1145,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1145,Meniscus Tear,0,all,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1145,Meniscus Tear,0,specific,,,False,True,False,True
+1145,Meniscus Tear,0,ungated,,,False,True,False,True
+1145,Meniscus Tear,0,shapley,,,False,True,False,True
+1145,Meniscus Tear,0,forced_equal_gate_contribution,,,False,True,False,True
+1146,Abnormal,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1146,Abnormal,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1146,Abnormal,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1146,Abnormal,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1146,Abnormal,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1146,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1146,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1146,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1146,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1146,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1146,Meniscus Tear,0,all,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1146,Meniscus Tear,0,specific,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1146,Meniscus Tear,0,ungated,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1146,Meniscus Tear,0,shapley,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1146,Meniscus Tear,0,forced_equal_gate_contribution,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1147,Abnormal,0,all,0.5,0.33333333333333337,False,False,False,False
+1147,Abnormal,0,specific,0.5,0.33333333333333337,False,False,False,False
+1147,Abnormal,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1147,Abnormal,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1147,Abnormal,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1147,ACL Tear,0,all,0.0,0.0,False,False,False,False
+1147,ACL Tear,0,specific,0.0,0.0,False,False,False,False
+1147,ACL Tear,0,ungated,0.0,0.0,False,False,False,False
+1147,ACL Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1147,ACL Tear,0,forced_equal_gate_contribution,0.0,0.0,False,False,False,False
+1147,Meniscus Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1147,Meniscus Tear,0,specific,,,False,True,False,True
+1147,Meniscus Tear,0,ungated,,,False,True,False,True
+1147,Meniscus Tear,0,shapley,,,False,True,False,True
+1147,Meniscus Tear,0,forced_equal_gate_contribution,,,False,True,False,True
+1148,Abnormal,0,all,1.0,1.0,False,False,False,False
+1148,Abnormal,0,specific,0.5,0.33333333333333337,False,False,False,False
+1148,Abnormal,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1148,Abnormal,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1148,Abnormal,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1148,ACL Tear,0,all,0.0,0.0,False,False,False,False
+1148,ACL Tear,0,specific,0.0,0.0,False,False,False,False
+1148,ACL Tear,0,ungated,0.0,0.0,False,False,False,False
+1148,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1148,ACL Tear,0,forced_equal_gate_contribution,0.0,0.0,False,False,False,False
+1148,Meniscus Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1148,Meniscus Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1148,Meniscus Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1148,Meniscus Tear,0,shapley,1.0,1.0,False,False,False,False
+1148,Meniscus Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1149,Abnormal,0,all,0.5,0.33333333333333337,False,False,False,False
+1149,Abnormal,0,specific,0.5,0.33333333333333337,False,False,False,False
+1149,Abnormal,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1149,Abnormal,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1149,Abnormal,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1149,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1149,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1149,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1149,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1149,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1149,Meniscus Tear,0,all,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1149,Meniscus Tear,0,specific,,,False,True,False,True
+1149,Meniscus Tear,0,ungated,,,False,True,False,True
+1149,Meniscus Tear,0,shapley,,,False,True,False,True
+1149,Meniscus Tear,0,forced_equal_gate_contribution,,,False,True,False,True
+1150,Abnormal,0,all,1.0,1.0,False,False,False,False
+1150,Abnormal,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1150,Abnormal,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1150,Abnormal,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1150,Abnormal,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1150,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1150,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1150,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1150,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1150,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1150,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1150,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1150,Meniscus Tear,0,ungated,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1150,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1150,Meniscus Tear,0,forced_equal_gate_contribution,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1151,Abnormal,0,all,1.0,1.0,False,False,False,False
+1151,Abnormal,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1151,Abnormal,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1151,Abnormal,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1151,Abnormal,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1151,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1151,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1151,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1151,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1151,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1151,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1151,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1151,Meniscus Tear,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1151,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1151,Meniscus Tear,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1152,Abnormal,0,all,0.5,0.33333333333333337,False,False,False,False
+1152,Abnormal,0,specific,0.5,0.33333333333333337,False,False,False,False
+1152,Abnormal,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1152,Abnormal,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1152,Abnormal,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1152,ACL Tear,0,all,0.0,0.0,False,False,False,False
+1152,ACL Tear,0,specific,0.0,0.0,False,False,False,False
+1152,ACL Tear,0,ungated,0.0,0.0,False,False,False,False
+1152,ACL Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1152,ACL Tear,0,forced_equal_gate_contribution,0.0,0.0,False,False,False,False
+1152,Meniscus Tear,0,all,0.0,0.0,False,False,False,False
+1152,Meniscus Tear,0,specific,,,False,True,False,True
+1152,Meniscus Tear,0,ungated,,,False,True,False,True
+1152,Meniscus Tear,0,shapley,,,False,True,False,True
+1152,Meniscus Tear,0,forced_equal_gate_contribution,,,False,True,False,True
+1153,Abnormal,0,all,0.5,0.33333333333333337,False,False,False,False
+1153,Abnormal,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1153,Abnormal,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1153,Abnormal,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1153,Abnormal,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1153,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1153,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1153,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1153,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1153,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1153,Meniscus Tear,0,all,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1153,Meniscus Tear,0,specific,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1153,Meniscus Tear,0,ungated,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1153,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1153,Meniscus Tear,0,forced_equal_gate_contribution,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1154,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1154,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1154,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1154,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1154,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1154,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1154,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1154,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1154,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1154,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1154,Meniscus Tear,0,all,0.0,0.0,False,False,False,False
+1154,Meniscus Tear,0,specific,0.0,0.0,False,False,False,False
+1154,Meniscus Tear,0,ungated,0.0,0.0,False,False,False,False
+1154,Meniscus Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1154,Meniscus Tear,0,forced_equal_gate_contribution,0.0,0.0,False,False,False,False
+1155,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1155,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1155,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1155,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1155,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1155,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1155,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1155,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1155,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1155,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1155,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1155,Meniscus Tear,0,specific,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1155,Meniscus Tear,0,ungated,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1155,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1155,Meniscus Tear,0,forced_equal_gate_contribution,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1156,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1156,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1156,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1156,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1156,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1156,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1156,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1156,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1156,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1156,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1156,Meniscus Tear,0,all,-1.0,-1.0,False,False,False,False
+1156,Meniscus Tear,0,specific,-1.0,-1.0,False,False,False,False
+1156,Meniscus Tear,0,ungated,-1.0,-1.0,False,False,False,False
+1156,Meniscus Tear,0,shapley,-1.0,-1.0,False,False,False,False
+1156,Meniscus Tear,0,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1157,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1157,Abnormal,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1157,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1157,Abnormal,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1157,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1157,ACL Tear,0,all,0.0,0.0,False,False,False,False
+1157,ACL Tear,0,specific,0.0,0.0,False,False,False,False
+1157,ACL Tear,0,ungated,0.0,0.0,False,False,False,False
+1157,ACL Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1157,ACL Tear,0,forced_equal_gate_contribution,0.0,0.0,False,False,False,False
+1157,Meniscus Tear,0,all,0.0,0.0,False,False,False,False
+1157,Meniscus Tear,0,specific,,,False,True,False,True
+1157,Meniscus Tear,0,ungated,,,False,True,False,True
+1157,Meniscus Tear,0,shapley,,,False,True,False,True
+1157,Meniscus Tear,0,forced_equal_gate_contribution,,,False,True,False,True
+1158,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1158,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1158,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1158,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1158,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1158,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1158,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1158,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1158,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1158,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1158,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1158,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1158,Meniscus Tear,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1158,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1158,Meniscus Tear,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1159,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1159,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1159,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1159,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1159,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1159,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1159,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1159,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1159,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1159,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1159,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1159,Meniscus Tear,0,specific,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1159,Meniscus Tear,0,ungated,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1159,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1159,Meniscus Tear,0,forced_equal_gate_contribution,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1160,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1160,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1160,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1160,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1160,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1160,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1160,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1160,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1160,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1160,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1160,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1160,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1160,Meniscus Tear,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1160,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1160,Meniscus Tear,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1161,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1161,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1161,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1161,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1161,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1161,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1161,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1161,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1161,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1161,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1161,Meniscus Tear,0,all,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1161,Meniscus Tear,0,specific,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1161,Meniscus Tear,0,ungated,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1161,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1161,Meniscus Tear,0,forced_equal_gate_contribution,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1162,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1162,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1162,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1162,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1162,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1162,ACL Tear,0,all,1.0,1.0,False,False,False,False
+1162,ACL Tear,0,specific,1.0,1.0,False,False,False,False
+1162,ACL Tear,0,ungated,1.0,1.0,False,False,False,False
+1162,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1162,ACL Tear,0,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1162,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1162,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1162,Meniscus Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1162,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1162,Meniscus Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1163,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1163,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1163,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1163,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1163,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1163,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1163,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1163,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1163,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1163,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1163,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1163,Meniscus Tear,0,specific,-1.0,-1.0,False,False,False,False
+1163,Meniscus Tear,0,ungated,-1.0,-1.0,False,False,False,False
+1163,Meniscus Tear,0,shapley,-1.0,-1.0,False,False,False,False
+1163,Meniscus Tear,0,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1164,Abnormal,1,all,1.0,1.0,False,False,False,False
+1164,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1164,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1164,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1164,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1164,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1164,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1164,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1164,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1164,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1164,Meniscus Tear,0,all,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1164,Meniscus Tear,0,specific,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1164,Meniscus Tear,0,ungated,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1164,Meniscus Tear,0,shapley,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1164,Meniscus Tear,0,forced_equal_gate_contribution,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1165,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1165,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1165,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1165,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1165,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1165,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1165,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1165,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1165,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1165,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1165,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1165,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1165,Meniscus Tear,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1165,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1165,Meniscus Tear,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1166,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1166,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1166,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1166,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1166,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1166,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1166,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1166,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1166,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1166,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1166,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1166,Meniscus Tear,0,specific,-1.0,-1.0,False,False,False,False
+1166,Meniscus Tear,0,ungated,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1166,Meniscus Tear,0,shapley,-1.0,-1.0,False,False,False,False
+1166,Meniscus Tear,0,forced_equal_gate_contribution,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1167,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1167,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1167,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1167,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1167,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1167,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1167,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1167,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1167,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1167,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1167,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1167,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1167,Meniscus Tear,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1167,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1167,Meniscus Tear,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1168,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1168,Abnormal,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1168,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1168,Abnormal,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1168,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1168,ACL Tear,0,all,0.5,0.33333333333333337,False,False,False,False
+1168,ACL Tear,0,specific,0.5,0.33333333333333337,False,False,False,False
+1168,ACL Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1168,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1168,ACL Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1168,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1168,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1168,Meniscus Tear,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1168,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1168,Meniscus Tear,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1169,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1169,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1169,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1169,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1169,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1169,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1169,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1169,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1169,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1169,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1169,Meniscus Tear,0,all,0.5,0.33333333333333337,False,False,False,False
+1169,Meniscus Tear,0,specific,-1.0,-1.0,False,False,False,False
+1169,Meniscus Tear,0,ungated,-1.0,-1.0,False,False,False,False
+1169,Meniscus Tear,0,shapley,-1.0,-1.0,False,False,False,False
+1169,Meniscus Tear,0,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1170,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1170,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1170,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1170,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1170,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1170,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1170,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1170,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1170,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1170,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1170,Meniscus Tear,0,all,-1.0,-1.0,False,False,False,False
+1170,Meniscus Tear,0,specific,-1.0,-1.0,False,False,False,False
+1170,Meniscus Tear,0,ungated,-1.0,-1.0,False,False,False,False
+1170,Meniscus Tear,0,shapley,-1.0,-1.0,False,False,False,False
+1170,Meniscus Tear,0,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1171,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1171,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1171,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1171,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1171,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1171,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1171,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1171,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1171,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1171,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1171,Meniscus Tear,0,all,-1.0,-1.0,False,False,False,False
+1171,Meniscus Tear,0,specific,-1.0,-1.0,False,False,False,False
+1171,Meniscus Tear,0,ungated,-1.0,-1.0,False,False,False,False
+1171,Meniscus Tear,0,shapley,-1.0,-1.0,False,False,False,False
+1171,Meniscus Tear,0,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1172,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1172,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1172,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1172,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1172,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1172,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1172,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1172,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1172,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1172,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1172,Meniscus Tear,1,all,1.0,1.0,False,False,False,False
+1172,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1172,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1172,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1172,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1173,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1173,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1173,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1173,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1173,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1173,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1173,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1173,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1173,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1173,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1173,Meniscus Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1173,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1173,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1173,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1173,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1174,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1174,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1174,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1174,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1174,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1174,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1174,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1174,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1174,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1174,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1174,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1174,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1174,Meniscus Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1174,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1174,Meniscus Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1175,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1175,Abnormal,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1175,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1175,Abnormal,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1175,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1175,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1175,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1175,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1175,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1175,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1175,Meniscus Tear,0,all,-1.0,-1.0,False,False,False,False
+1175,Meniscus Tear,0,specific,1.0,1.0,False,False,False,False
+1175,Meniscus Tear,0,ungated,1.0,1.0,False,False,False,False
+1175,Meniscus Tear,0,shapley,1.0,1.0,False,False,False,False
+1175,Meniscus Tear,0,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1176,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1176,Abnormal,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1176,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1176,Abnormal,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1176,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1176,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1176,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1176,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1176,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1176,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1176,Meniscus Tear,1,all,-1.0,-1.0,False,False,False,False
+1176,Meniscus Tear,1,specific,-1.0,-1.0,False,False,False,False
+1176,Meniscus Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1176,Meniscus Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1176,Meniscus Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1177,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1177,Abnormal,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1177,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1177,Abnormal,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1177,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1177,ACL Tear,1,all,1.0,1.0,False,False,False,False
+1177,ACL Tear,1,specific,1.0,1.0,False,False,False,False
+1177,ACL Tear,1,ungated,1.0,1.0,False,False,False,False
+1177,ACL Tear,1,shapley,1.0,1.0,False,False,False,False
+1177,ACL Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1177,Meniscus Tear,0,all,-1.0,-1.0,False,False,False,False
+1177,Meniscus Tear,0,specific,0.0,0.0,False,False,False,False
+1177,Meniscus Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1177,Meniscus Tear,0,shapley,0.0,0.0,False,False,False,False
+1177,Meniscus Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1178,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1178,Abnormal,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1178,Abnormal,1,ungated,-1.0,-1.0,False,False,False,False
+1178,Abnormal,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1178,Abnormal,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1178,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1178,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1178,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1178,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1178,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1178,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1178,Meniscus Tear,0,specific,1.0,1.0,False,False,False,False
+1178,Meniscus Tear,0,ungated,1.0,1.0,False,False,False,False
+1178,Meniscus Tear,0,shapley,1.0,1.0,False,False,False,False
+1178,Meniscus Tear,0,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1179,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1179,Abnormal,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1179,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1179,Abnormal,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1179,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1179,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1179,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1179,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1179,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1179,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1179,Meniscus Tear,0,all,-1.0,-1.0,False,False,False,False
+1179,Meniscus Tear,0,specific,1.0,1.0,False,False,False,False
+1179,Meniscus Tear,0,ungated,1.0,1.0,False,False,False,False
+1179,Meniscus Tear,0,shapley,1.0,1.0,False,False,False,False
+1179,Meniscus Tear,0,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1180,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1180,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1180,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1180,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1180,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1180,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1180,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1180,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1180,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1180,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1180,Meniscus Tear,0,all,0.5,0.33333333333333337,False,False,False,False
+1180,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1180,Meniscus Tear,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1180,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1180,Meniscus Tear,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1181,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1181,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1181,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1181,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1181,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1181,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1181,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1181,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1181,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1181,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1181,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1181,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1181,Meniscus Tear,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1181,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1181,Meniscus Tear,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1182,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1182,Abnormal,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1182,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1182,Abnormal,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1182,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1182,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1182,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1182,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1182,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1182,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1182,Meniscus Tear,0,all,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1182,Meniscus Tear,0,specific,,,False,True,False,True
+1182,Meniscus Tear,0,ungated,1.0,1.0,False,False,False,False
+1182,Meniscus Tear,0,shapley,,,False,True,False,True
+1182,Meniscus Tear,0,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1183,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1183,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1183,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1183,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1183,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1183,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1183,ACL Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1183,ACL Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1183,ACL Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1183,ACL Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1183,Meniscus Tear,0,all,1.0,1.0,False,False,False,False
+1183,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1183,Meniscus Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1183,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1183,Meniscus Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1184,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1184,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1184,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1184,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1184,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1184,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1184,ACL Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1184,ACL Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1184,ACL Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1184,ACL Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1184,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1184,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1184,Meniscus Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1184,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1184,Meniscus Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1185,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1185,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1185,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1185,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1185,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1185,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1185,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1185,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1185,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1185,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1185,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1185,Meniscus Tear,0,specific,0.5,0.33333333333333337,False,False,False,False
+1185,Meniscus Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1185,Meniscus Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1185,Meniscus Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1186,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1186,Abnormal,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1186,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1186,Abnormal,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1186,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1186,ACL Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1186,ACL Tear,1,specific,1.0,1.0,False,False,False,False
+1186,ACL Tear,1,ungated,1.0,1.0,False,False,False,False
+1186,ACL Tear,1,shapley,1.0,1.0,False,False,False,False
+1186,ACL Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1186,Meniscus Tear,1,all,1.0,1.0,False,False,False,False
+1186,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1186,Meniscus Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1186,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1186,Meniscus Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1187,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1187,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1187,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1187,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1187,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1187,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1187,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1187,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1187,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1187,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1187,Meniscus Tear,0,all,-1.0,-1.0,False,False,False,False
+1187,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1187,Meniscus Tear,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1187,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1187,Meniscus Tear,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1188,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1188,Abnormal,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1188,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1188,Abnormal,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1188,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1188,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1188,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1188,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1188,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1188,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1188,Meniscus Tear,1,all,1.0,1.0,False,False,False,False
+1188,Meniscus Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1188,Meniscus Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1188,Meniscus Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1188,Meniscus Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1189,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1189,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1189,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1189,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1189,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1189,ACL Tear,0,all,1.0,1.0,False,False,False,False
+1189,ACL Tear,0,specific,0.5,0.33333333333333337,False,False,False,False
+1189,ACL Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1189,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1189,ACL Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1189,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1189,Meniscus Tear,0,specific,-1.0,-1.0,False,False,False,False
+1189,Meniscus Tear,0,ungated,-1.0,-1.0,False,False,False,False
+1189,Meniscus Tear,0,shapley,-1.0,-1.0,False,False,False,False
+1189,Meniscus Tear,0,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1190,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1190,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1190,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1190,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1190,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1190,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1190,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1190,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1190,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1190,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1190,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1190,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1190,Meniscus Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1190,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1190,Meniscus Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1191,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1191,Abnormal,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1191,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1191,Abnormal,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1191,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1191,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1191,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1191,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1191,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1191,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1191,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1191,Meniscus Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1191,Meniscus Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1191,Meniscus Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1191,Meniscus Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1192,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1192,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1192,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1192,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1192,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1192,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1192,ACL Tear,1,specific,1.0,1.0,False,False,False,False
+1192,ACL Tear,1,ungated,1.0,1.0,False,False,False,False
+1192,ACL Tear,1,shapley,1.0,1.0,False,False,False,False
+1192,ACL Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1192,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1192,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1192,Meniscus Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1192,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1192,Meniscus Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1193,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1193,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1193,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1193,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1193,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1193,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1193,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1193,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1193,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1193,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1193,Meniscus Tear,0,all,0.5,0.33333333333333337,False,False,False,False
+1193,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1193,Meniscus Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1193,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1193,Meniscus Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1194,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1194,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1194,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1194,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1194,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1194,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1194,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1194,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1194,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1194,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1194,Meniscus Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1194,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1194,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1194,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1194,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1195,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1195,Abnormal,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1195,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1195,Abnormal,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1195,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1195,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1195,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1195,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1195,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1195,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1195,Meniscus Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1195,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1195,Meniscus Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1195,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1195,Meniscus Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1196,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1196,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1196,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1196,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1196,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1196,ACL Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1196,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1196,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1196,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1196,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1196,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1196,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1196,Meniscus Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1196,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1196,Meniscus Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1197,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1197,Abnormal,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1197,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1197,Abnormal,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1197,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1197,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1197,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1197,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1197,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1197,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1197,Meniscus Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1197,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1197,Meniscus Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1197,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1197,Meniscus Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1198,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1198,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1198,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1198,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1198,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1198,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1198,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1198,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1198,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1198,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1198,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1198,Meniscus Tear,0,specific,0.5,0.33333333333333337,False,False,False,False
+1198,Meniscus Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1198,Meniscus Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1198,Meniscus Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1199,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1199,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1199,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1199,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1199,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1199,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1199,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1199,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1199,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1199,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1199,Meniscus Tear,1,all,-1.0,-1.0,False,False,False,False
+1199,Meniscus Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1199,Meniscus Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1199,Meniscus Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1199,Meniscus Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1200,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1200,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1200,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1200,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1200,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1200,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1200,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1200,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1200,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1200,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1200,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1200,Meniscus Tear,0,specific,0.5,0.33333333333333337,False,False,False,False
+1200,Meniscus Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1200,Meniscus Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1200,Meniscus Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1201,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1201,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1201,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1201,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1201,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1201,ACL Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1201,ACL Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1201,ACL Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1201,ACL Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1201,ACL Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1201,Meniscus Tear,1,all,1.0,1.0,False,False,False,False
+1201,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1201,Meniscus Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1201,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1201,Meniscus Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1202,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1202,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1202,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1202,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1202,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1202,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1202,ACL Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1202,ACL Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1202,ACL Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1202,ACL Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1202,Meniscus Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1202,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1202,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1202,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1202,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1203,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1203,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1203,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1203,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1203,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1203,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1203,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1203,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1203,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1203,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1203,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1203,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1203,Meniscus Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1203,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1203,Meniscus Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1204,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1204,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1204,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1204,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1204,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1204,ACL Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1204,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1204,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1204,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1204,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1204,Meniscus Tear,0,all,0.5,0.33333333333333337,False,False,False,False
+1204,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1204,Meniscus Tear,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1204,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1204,Meniscus Tear,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1205,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1205,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1205,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1205,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1205,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1205,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1205,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1205,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1205,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1205,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1205,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1205,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1205,Meniscus Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1205,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1205,Meniscus Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1206,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1206,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1206,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1206,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1206,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1206,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1206,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1206,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1206,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1206,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1206,Meniscus Tear,0,all,-1.0,-1.0,False,False,False,False
+1206,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1206,Meniscus Tear,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1206,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1206,Meniscus Tear,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1207,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1207,Abnormal,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1207,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1207,Abnormal,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1207,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1207,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1207,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1207,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1207,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1207,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1207,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1207,Meniscus Tear,1,specific,-1.0,-1.0,False,False,False,False
+1207,Meniscus Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1207,Meniscus Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1207,Meniscus Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1208,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1208,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1208,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1208,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1208,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1208,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1208,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1208,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1208,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1208,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1208,Meniscus Tear,0,all,-1.0,-1.0,False,False,False,False
+1208,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1208,Meniscus Tear,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1208,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1208,Meniscus Tear,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1209,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1209,Abnormal,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1209,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1209,Abnormal,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1209,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1209,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1209,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1209,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1209,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1209,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1209,Meniscus Tear,0,all,-1.0,-1.0,False,False,False,False
+1209,Meniscus Tear,0,specific,1.0,1.0,False,False,False,False
+1209,Meniscus Tear,0,ungated,1.0,1.0,False,False,False,False
+1209,Meniscus Tear,0,shapley,1.0,1.0,False,False,False,False
+1209,Meniscus Tear,0,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1210,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1210,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1210,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1210,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1210,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1210,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1210,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1210,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1210,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1210,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1210,Meniscus Tear,0,all,-1.0,-1.0,False,False,False,False
+1210,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1210,Meniscus Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1210,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1210,Meniscus Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1211,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1211,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1211,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1211,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1211,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1211,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1211,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1211,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1211,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1211,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1211,Meniscus Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1211,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1211,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1211,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1211,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1212,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1212,Abnormal,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1212,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1212,Abnormal,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1212,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1212,ACL Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1212,ACL Tear,1,specific,1.0,1.0,False,False,False,False
+1212,ACL Tear,1,ungated,1.0,1.0,False,False,False,False
+1212,ACL Tear,1,shapley,1.0,1.0,False,False,False,False
+1212,ACL Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1212,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1212,Meniscus Tear,0,specific,0.5,0.33333333333333337,False,False,False,False
+1212,Meniscus Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1212,Meniscus Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1212,Meniscus Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1213,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1213,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1213,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1213,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1213,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1213,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1213,ACL Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1213,ACL Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1213,ACL Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1213,ACL Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1213,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1213,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1213,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1213,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1213,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1214,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1214,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1214,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1214,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1214,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1214,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1214,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1214,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1214,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1214,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1214,Meniscus Tear,0,all,0.5,0.33333333333333337,False,False,False,False
+1214,Meniscus Tear,0,specific,0.5,0.33333333333333337,False,False,False,False
+1214,Meniscus Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1214,Meniscus Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1214,Meniscus Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1215,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1215,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1215,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1215,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1215,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1215,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1215,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1215,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1215,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1215,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1215,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1215,Meniscus Tear,0,specific,0.5,0.33333333333333337,False,False,False,False
+1215,Meniscus Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1215,Meniscus Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1215,Meniscus Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1216,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1216,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1216,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1216,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1216,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1216,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1216,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1216,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1216,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1216,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1216,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1216,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1216,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1216,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1216,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1217,Abnormal,0,all,1.0,1.0,False,False,False,False
+1217,Abnormal,0,specific,0.5,0.33333333333333337,False,False,False,False
+1217,Abnormal,0,ungated,1.0,1.0,False,False,False,False
+1217,Abnormal,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1217,Abnormal,0,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1217,ACL Tear,0,all,1.0,1.0,False,False,False,False
+1217,ACL Tear,0,specific,1.0,1.0,False,False,False,False
+1217,ACL Tear,0,ungated,1.0,1.0,False,False,False,False
+1217,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1217,ACL Tear,0,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1217,Meniscus Tear,0,all,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1217,Meniscus Tear,0,specific,,,False,True,False,True
+1217,Meniscus Tear,0,ungated,,,False,True,False,True
+1217,Meniscus Tear,0,shapley,,,False,True,False,True
+1217,Meniscus Tear,0,forced_equal_gate_contribution,,,False,True,False,True
+1218,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1218,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1218,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1218,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1218,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1218,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1218,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1218,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1218,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1218,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1218,Meniscus Tear,0,all,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1218,Meniscus Tear,0,specific,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1218,Meniscus Tear,0,ungated,-0.8660254037844387,-0.816496580927726,False,False,False,True
+1218,Meniscus Tear,0,shapley,-0.8660254037844387,-0.816496580927726,False,False,False,False
+1218,Meniscus Tear,0,forced_equal_gate_contribution,-0.8660254037844387,-0.816496580927726,False,False,False,True
+1219,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1219,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1219,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1219,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1219,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1219,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1219,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1219,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1219,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1219,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1219,Meniscus Tear,0,all,-0.5,-0.33333333333333337,False,False,False,False
+1219,Meniscus Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1219,Meniscus Tear,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1219,Meniscus Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1219,Meniscus Tear,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1220,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1220,Abnormal,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1220,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1220,Abnormal,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1220,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1220,ACL Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1220,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1220,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1220,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1220,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1220,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1220,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1220,Meniscus Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1220,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1220,Meniscus Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1221,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1221,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1221,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1221,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1221,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1221,ACL Tear,0,all,0.5,0.33333333333333337,False,False,False,False
+1221,ACL Tear,0,specific,0.5,0.33333333333333337,False,False,False,False
+1221,ACL Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1221,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1221,ACL Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1221,Meniscus Tear,1,all,-1.0,-1.0,False,False,False,False
+1221,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1221,Meniscus Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1221,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1221,Meniscus Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1222,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1222,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1222,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1222,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1222,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1222,ACL Tear,0,all,0.5,0.33333333333333337,False,False,False,False
+1222,ACL Tear,0,specific,0.5,0.33333333333333337,False,False,False,False
+1222,ACL Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1222,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1222,ACL Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1222,Meniscus Tear,1,all,1.0,1.0,False,False,False,False
+1222,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1222,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1222,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1222,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1223,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1223,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1223,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1223,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1223,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1223,ACL Tear,0,all,0.5,0.33333333333333337,False,False,False,False
+1223,ACL Tear,0,specific,0.5,0.33333333333333337,False,False,False,False
+1223,ACL Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1223,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1223,ACL Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1223,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1223,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1223,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1223,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1223,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1224,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1224,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1224,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1224,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1224,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1224,ACL Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1224,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1224,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1224,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1224,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1224,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1224,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1224,Meniscus Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1224,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1224,Meniscus Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1225,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1225,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1225,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1225,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1225,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1225,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1225,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1225,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1225,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1225,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1225,Meniscus Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1225,Meniscus Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1225,Meniscus Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1225,Meniscus Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1225,Meniscus Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1226,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1226,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1226,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1226,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1226,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1226,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1226,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1226,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1226,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1226,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1226,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1226,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1226,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1226,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1226,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1227,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1227,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1227,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1227,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1227,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1227,ACL Tear,0,all,0.5,0.33333333333333337,False,False,False,False
+1227,ACL Tear,0,specific,0.5,0.33333333333333337,False,False,False,False
+1227,ACL Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1227,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1227,ACL Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1227,Meniscus Tear,1,all,-1.0,-1.0,False,False,False,False
+1227,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1227,Meniscus Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1227,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1227,Meniscus Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1228,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1228,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1228,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1228,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1228,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1228,ACL Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1228,ACL Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1228,ACL Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1228,ACL Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1228,ACL Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1228,Meniscus Tear,1,all,-1.0,-1.0,False,False,False,False
+1228,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1228,Meniscus Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1228,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1228,Meniscus Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1229,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1229,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1229,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1229,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1229,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1229,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1229,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1229,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1229,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1229,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1229,Meniscus Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1229,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1229,Meniscus Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1229,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1229,Meniscus Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1230,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1230,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1230,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1230,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1230,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1230,ACL Tear,0,all,0.5,0.33333333333333337,False,False,False,False
+1230,ACL Tear,0,specific,-0.5,-0.33333333333333337,False,False,False,False
+1230,ACL Tear,0,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1230,ACL Tear,0,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1230,ACL Tear,0,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1230,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1230,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1230,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1230,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1230,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1231,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1231,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1231,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1231,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1231,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1231,ACL Tear,0,all,0.5,0.33333333333333337,False,False,False,False
+1231,ACL Tear,0,specific,0.5,0.33333333333333337,False,False,False,False
+1231,ACL Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1231,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1231,ACL Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1231,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1231,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1231,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1231,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1231,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1232,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1232,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1232,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1232,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1232,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1232,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1232,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1232,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1232,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1232,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1232,Meniscus Tear,1,all,1.0,1.0,False,False,False,False
+1232,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1232,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1232,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1232,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1233,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1233,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1233,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1233,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1233,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1233,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1233,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1233,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1233,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1233,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1233,Meniscus Tear,1,all,-1.0,-1.0,False,False,False,False
+1233,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1233,Meniscus Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1233,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1233,Meniscus Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1234,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1234,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1234,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1234,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1234,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1234,ACL Tear,0,all,1.0,1.0,False,False,False,False
+1234,ACL Tear,0,specific,1.0,1.0,False,False,False,False
+1234,ACL Tear,0,ungated,1.0,1.0,False,False,False,False
+1234,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1234,ACL Tear,0,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1234,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1234,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1234,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1234,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1234,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1235,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1235,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1235,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1235,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1235,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1235,ACL Tear,0,all,0.5,0.33333333333333337,False,False,False,False
+1235,ACL Tear,0,specific,0.5,0.33333333333333337,False,False,False,False
+1235,ACL Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1235,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1235,ACL Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1235,Meniscus Tear,1,all,-1.0,-1.0,False,False,False,False
+1235,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1235,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1235,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1235,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1236,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1236,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1236,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1236,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1236,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1236,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1236,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1236,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1236,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1236,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1236,Meniscus Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1236,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1236,Meniscus Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1236,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1236,Meniscus Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1237,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1237,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1237,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1237,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1237,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1237,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1237,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1237,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1237,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1237,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1237,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1237,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1237,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1237,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1237,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1238,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1238,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1238,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1238,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1238,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1238,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1238,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1238,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1238,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1238,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1238,Meniscus Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1238,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1238,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1238,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1238,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1239,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1239,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1239,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1239,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1239,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1239,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1239,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1239,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1239,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1239,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1239,Meniscus Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1239,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1239,Meniscus Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1239,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1239,Meniscus Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1240,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1240,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1240,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1240,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1240,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1240,ACL Tear,0,all,1.0,1.0,False,False,False,False
+1240,ACL Tear,0,specific,1.0,1.0,False,False,False,False
+1240,ACL Tear,0,ungated,1.0,1.0,False,False,False,False
+1240,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1240,ACL Tear,0,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1240,Meniscus Tear,1,all,1.0,1.0,False,False,False,False
+1240,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1240,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1240,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1240,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1241,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1241,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1241,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1241,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1241,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1241,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1241,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1241,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1241,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1241,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1241,Meniscus Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1241,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1241,Meniscus Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1241,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1241,Meniscus Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1242,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1242,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1242,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1242,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1242,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1242,ACL Tear,0,all,0.5,0.33333333333333337,False,False,False,False
+1242,ACL Tear,0,specific,0.5,0.33333333333333337,False,False,False,False
+1242,ACL Tear,0,ungated,0.5,0.33333333333333337,False,False,False,False
+1242,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1242,ACL Tear,0,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1242,Meniscus Tear,1,all,1.0,1.0,False,False,False,False
+1242,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1242,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1242,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1242,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1243,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1243,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1243,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1243,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1243,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1243,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1243,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1243,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1243,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1243,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1243,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1243,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1243,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1243,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1243,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1244,Abnormal,1,all,1.0,1.0,False,False,False,False
+1244,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1244,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1244,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1244,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1244,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1244,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1244,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1244,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1244,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1244,Meniscus Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1244,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1244,Meniscus Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1244,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1244,Meniscus Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1245,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1245,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1245,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1245,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1245,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1245,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1245,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1245,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1245,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1245,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1245,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1245,Meniscus Tear,1,specific,-0.5,-0.33333333333333337,False,False,False,False
+1245,Meniscus Tear,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1245,Meniscus Tear,1,shapley,-0.5,-0.33333333333333337,False,False,False,False
+1245,Meniscus Tear,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1246,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1246,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1246,Abnormal,1,ungated,-0.5,-0.33333333333333337,False,False,False,False
+1246,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1246,Abnormal,1,forced_equal_gate_contribution,-0.5,-0.33333333333333337,False,False,False,False
+1246,ACL Tear,1,all,1.0,1.0,False,False,False,False
+1246,ACL Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1246,ACL Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1246,ACL Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1246,ACL Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1246,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1246,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1246,Meniscus Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1246,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1246,Meniscus Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1247,Abnormal,1,all,-1.0,-1.0,False,False,False,False
+1247,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1247,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1247,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1247,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1247,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1247,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1247,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1247,ACL Tear,0,shapley,1.0,1.0,False,False,False,False
+1247,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1247,Meniscus Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1247,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1247,Meniscus Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1247,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1247,Meniscus Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1248,Abnormal,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1248,Abnormal,1,specific,1.0,1.0,False,False,False,False
+1248,Abnormal,1,ungated,1.0,1.0,False,False,False,False
+1248,Abnormal,1,shapley,1.0,1.0,False,False,False,False
+1248,Abnormal,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False
+1248,ACL Tear,1,all,-1.0,-1.0,False,False,False,False
+1248,ACL Tear,1,specific,-1.0,-1.0,False,False,False,False
+1248,ACL Tear,1,ungated,-1.0,-1.0,False,False,False,False
+1248,ACL Tear,1,shapley,-1.0,-1.0,False,False,False,False
+1248,ACL Tear,1,forced_equal_gate_contribution,-1.0,-1.0,False,False,False,False
+1248,Meniscus Tear,1,all,-0.5,-0.33333333333333337,False,False,False,False
+1248,Meniscus Tear,1,specific,0.5,0.33333333333333337,False,False,False,False
+1248,Meniscus Tear,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1248,Meniscus Tear,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1248,Meniscus Tear,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1249,Abnormal,1,all,0.5,0.33333333333333337,False,False,False,False
+1249,Abnormal,1,specific,0.5,0.33333333333333337,False,False,False,False
+1249,Abnormal,1,ungated,0.5,0.33333333333333337,False,False,False,False
+1249,Abnormal,1,shapley,0.5,0.33333333333333337,False,False,False,False
+1249,Abnormal,1,forced_equal_gate_contribution,0.5,0.33333333333333337,False,False,False,False
+1249,ACL Tear,0,all,0.8660254037844387,0.816496580927726,False,False,False,False
+1249,ACL Tear,0,specific,0.8660254037844387,0.816496580927726,False,False,False,False
+1249,ACL Tear,0,ungated,0.8660254037844387,0.816496580927726,False,False,False,False
+1249,ACL Tear,0,shapley,0.5,0.33333333333333337,False,False,False,False
+1249,ACL Tear,0,forced_equal_gate_contribution,0.8660254037844387,0.816496580927726,False,False,False,False
+1249,Meniscus Tear,1,all,0.5,0.33333333333333337,False,False,False,False
+1249,Meniscus Tear,1,specific,1.0,1.0,False,False,False,False
+1249,Meniscus Tear,1,ungated,1.0,1.0,False,False,False,False
+1249,Meniscus Tear,1,shapley,1.0,1.0,False,False,False,False
+1249,Meniscus Tear,1,forced_equal_gate_contribution,1.0,1.0,False,False,False,False

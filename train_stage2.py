@@ -18,10 +18,14 @@ from data.packed_views import collate_packed_views
 from stage1 import Stage1Model
 from stage1_disentangle import DisentangleModel
 from stage2 import Stage2Model, fit_anchors, frozen_features, stage2_losses
+from stage2_v2 import RelationStage2Model, positive_phi, relation_stage2_losses
 from train_stage1 import DISEASES, auc_by_label, format_score, write_metrics
 
 PLANES = ("ax", "cor", "sag")
 DIRECT_EXPERIMENTS = ("specific_only", "shared_concat")
+RELATION_EXPERIMENTS = ("baseline", "static_relation", "dynamic_relation", "full")
+OPTIONAL_FLAGS = ("patient_evidence_enabled", "prototype_discrimination_enabled")
+BOOLEAN_FLAGS = ("freeze_stage1", "relation_enabled", "relation_gate_enabled", "detach_patient_evidence")
 DEFAULT_CONFIG = Path(__file__).with_name("stage2.yaml")
 
 
@@ -62,10 +66,12 @@ def read_config(path, parser):
         if not isinstance(extra, dict) or extra.keys() - config.keys():
             parser.error("config must use keys from stage2.yaml")
         config.update(extra)
-    if type(config["freeze_stage1"]) is not bool:
-        parser.error("freeze_stage1 must be a boolean")
     for name, value in config.items():
-        if name == "freeze_stage1":
+        if name in OPTIONAL_FLAGS and value is None:
+            continue
+        if name in (*BOOLEAN_FLAGS, *OPTIONAL_FLAGS):
+            if type(value) is not bool:
+                parser.error(f"{name} must be a boolean")
             continue
         if type(value) not in (float, int) or not math.isfinite(value) or value < 0:
             parser.error(f"{name} must be finite and nonnegative")
@@ -110,17 +116,22 @@ def online_features(stage1, loader, device, patients, reference=None, shared_onl
 
 
 def run_epoch(model, loader, patients, device, config, split, epoch, output_dir,
-              optimizer=None, stage1=None, reference=None):
+              optimizer=None, stage1=None, reference=None, cached_classifier=None):
     training = optimizer is not None
     shared_only = model is None
     if not shared_only:
         model.train(training)
     totals, pairs, satisfied, count = {}, 0, 0, 0
     outputs, gate_batches = [], []
+    relation_batches = []
     with torch.set_grad_enabled(training):
         batches = online_features(stage1, loader, device, patients, reference, shared_only) if stage1 is not None else loader
         for shared, specific, base, stage1_final, labels, indices in batches:
+            shared = shared.to(device)
             base, labels = base.to(device), labels.to(device)
+            if cached_classifier is not None:
+                base = cached_classifier(shared)
+            relation_metrics = {}
             if shared_only:
                 logits = base
                 classification = F.binary_cross_entropy_with_logits(logits, labels)
@@ -129,9 +140,23 @@ def run_epoch(model, loader, patients, device, config, split, epoch, output_dir,
                 weighted = {"classification": loss}
                 batch_pairs = batch_satisfied = 0
             else:
-                result = model(shared.to(device), specific.to(device), base)
+                result = model(shared, specific.to(device), base)
                 logits = result["logits"]
-                loss, raw, weighted, pair_count, satisfied_count = stage2_losses(model, result, labels, config)
+                if isinstance(model, RelationStage2Model):
+                    loss, raw, weighted, pair_count, satisfied_count = relation_stage2_losses(
+                        model, result, labels, base, config)
+                    relation_batches.append(result["relation"].detach().cpu())
+                    with torch.no_grad():
+                        relation_metrics = {
+                            "prototype/base_dynamic_cosine": F.cosine_similarity(
+                                result["dynamic_mu"], result["mu"], dim=-1, eps=model.eps).mean().item(),
+                            "prototype/mean_shift_norm": (
+                                result["dynamic_mu"] - result["mu"]).norm(dim=-1).mean().item(),
+                            "prototype/std_shift_abs": (
+                                result["dynamic_sigma"] - result["sigma"]).abs().mean().item(),
+                        }
+                else:
+                    loss, raw, weighted, pair_count, satisfied_count = stage2_losses(model, result, labels, config)
                 batch_pairs, batch_satisfied = pair_count.item(), satisfied_count.item()
                 gate_batches.append(result["gates"].detach().cpu())
             if not torch.isfinite(loss):
@@ -140,7 +165,7 @@ def run_epoch(model, loader, patients, device, config, split, epoch, output_dir,
                 loss.backward()
                 optimizer.step()
                 optimizer.zero_grad(set_to_none=True)
-            batch_metrics = {"loss/total": loss.item()}
+            batch_metrics = {"loss/total": loss.item(), **relation_metrics}
             for kind, items in (("raw", raw), ("weighted", weighted)):
                 batch_metrics.update({f"loss/{kind}/{key}": val.item() for key, val in items.items()})
             for key, value in batch_metrics.items():
@@ -161,7 +186,8 @@ def run_epoch(model, loader, patients, device, config, split, epoch, output_dir,
     print("  Epoch losses")
     for key in totals:
         print(f"    {key:32} {metrics[key]:.6g}")
-    if model is not None and model.classification in DIRECT_EXPERIMENTS and previous.isnan().all():
+    if (model is not None and not isinstance(model, RelationStage2Model)
+            and model.classification in DIRECT_EXPERIMENTS and previous.isnan().all()):
         base = torch.full_like(base, float("nan"))
     aucs = {key: optional_auc(y, scores)
             for key, scores in (("shared", base), ("stage1_final", previous), ("final", final))}
@@ -186,6 +212,10 @@ def run_epoch(model, loader, patients, device, config, split, epoch, output_dir,
         np.savez_compressed(output_dir / f"{split}_{epoch:03d}_gates.npz",
                             patient_ids=patients[indices.numpy()], weights=gates.numpy(),
                             classes=DISEASES, planes=PLANES)
+    if relation_batches:
+        np.savez_compressed(output_dir / f"{split}_{epoch:03d}_relations.npz",
+                            patient_ids=patients[indices.numpy()], relation=torch.cat(relation_batches).numpy(),
+                            classes=DISEASES)
     return metrics
 
 
@@ -206,17 +236,23 @@ def prototype_metrics(model, output_dir, epoch):
         metrics[f"prototype/sigma_mean/{name}"] = sigma[i].mean().item()
         metrics[f"prototype/sigma_min/{name}"] = sigma[i].min().item()
         metrics[f"prototype/valid_anchor/{name}"] = int(model.anchors[i].norm().item() > model.eps)
+    matrices = {}
+    if isinstance(model, RelationStage2Model):
+        matrices = dict(global_relation=model.global_relation.cpu().numpy(),
+                        relation_gate=model.relation_logits.sigmoid().cpu().numpy())
     np.savez_compressed(output_dir / f"prototypes_{epoch:03d}.npz", classes=DISEASES,
                         mu=mu.cpu().numpy(), sigma=sigma.cpu().numpy(), cosine=cosine.cpu().numpy(),
-                        anchor_cosine=alignment.cpu().numpy())
+                        anchor_cosine=alignment.cpu().numpy(), **matrices)
     return metrics
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--experiment", choices=("imagenet", "frozen", "finetune", "finetune_softmax", "residual_cosine", "shared_only", *DIRECT_EXPERIMENTS))
+    parser.add_argument("--experiment", choices=("imagenet", "frozen", "finetune", "finetune_softmax", "residual_cosine", "shared_only", *DIRECT_EXPERIMENTS, *RELATION_EXPERIMENTS))
     parser.add_argument("--gate-mode", choices=("dot", "cosine", "ones"),
                         help="View weighting for the two direct-classification experiments")
+    parser.add_argument("--fusion", choices=("residual", "shared_concat"),
+                        help="Classification fusion for the four prototype ablations")
     parser.add_argument("--stage1-checkpoint", type=Path)
     initialization = parser.add_mutually_exclusive_group()
     initialization.add_argument("--imagenet-only", action="store_true",
@@ -240,9 +276,18 @@ def main():
         parser.error("experiment does not match the saved Stage 2 model")
     direct = experiment in DIRECT_EXPERIMENTS
     shared_only = experiment == "shared_only"
+    relation_suite = experiment in RELATION_EXPERIMENTS
+    relation_model = relation_suite and experiment != "baseline"
+    if args.fusion and not relation_suite:
+        parser.error("--fusion applies to baseline, static_relation, dynamic_relation and full")
+    classification = experiment if direct else "residual"
+    if relation_suite:
+        classification = saved.get("fusion", "residual") if saved else (args.fusion or "residual")
+        if saved and args.fusion and args.fusion != classification:
+            parser.error("--fusion must match the saved checkpoint")
     if args.gate_mode and not direct:
         parser.error("--gate-mode applies to specific_only and shared_concat")
-    default_gate = "cosine" if direct or experiment == "residual_cosine" else "dot"
+    default_gate = "cosine" if direct or relation_suite or experiment == "residual_cosine" else "dot"
     if experiment == "finetune_softmax":
         default_gate = "sigmoid_softmax"
     gate_mode = saved.get("gate_mode", default_gate) if saved else (args.gate_mode or default_gate)
@@ -263,13 +308,19 @@ def main():
         parser.error("evaluation requires the same reference Stage 1 checkpoint")
     if saved:
         config = {**saved["config"], **{key: config[key] for key in ("workers", "feature_batch_size", "batch_size")}}
-    config["freeze_stage1"] = experiment == "frozen"
+    if not relation_suite:
+        config["freeze_stage1"] = experiment == "frozen"
+    if relation_model:
+        defaults = (experiment != "static_relation", experiment == "full")
+        for key, default in zip(OPTIONAL_FLAGS, defaults):
+            if config[key] is None:
+                config[key] = default
     if shared_only:
         config.update(lambda_anchor=0.0, lambda_rank=0.0)
     checkpoint = (torch.load(args.stage1_checkpoint, map_location="cpu", weights_only=True)
                   if args.stage1_checkpoint else None)
     label_free = checkpoint is not None and "shared_mode" in checkpoint.get("config", {})
-    if label_free and experiment not in (*DIRECT_EXPERIMENTS, "shared_only", "residual_cosine"):
+    if label_free and experiment not in (*DIRECT_EXPERIMENTS, *RELATION_EXPERIMENTS, "shared_only", "residual_cosine"):
         parser.error("label-free checkpoints support shared_only, specific_only, shared_concat and residual_cosine")
     size = checkpoint["size"] if checkpoint else (saved.get("size", args.size) if saved else args.size)
     from_scratch = saved.get("from_scratch", False) if saved else args.from_scratch
@@ -283,7 +334,8 @@ def main():
     if imagenet_only and (not label_free or experiment not in ("shared_concat", "residual_cosine")):
         parser.error("--imagenet-only requires a label-free checkpoint and shared_concat or residual_cosine")
     if label_free:
-        stage1 = DisentangleAdapter(checkpoint, load_weights=not (from_scratch or imagenet_only or saved),
+        restore_backbone = saved is not None and "backbone" in saved
+        stage1 = DisentangleAdapter(checkpoint, load_weights=not (from_scratch or imagenet_only or restore_backbone),
                                     imagenet=imagenet_only and saved is None)
     else:
         stage1 = Stage1Model(pretrained=experiment == "imagenet" and not saved)
@@ -310,7 +362,7 @@ def main():
     print("Extracting frozen evaluation features", flush=True)
     val_set, val_ids = cache_split(stage1, val_records, args.data_root, size, config, device)
     reference = val_set.tensors[3]
-    if not label_free and args.stage1_checkpoint and (experiment == "imagenet" or (experiment != "frozen" and saved)):
+    if not label_free and args.stage1_checkpoint and (experiment == "imagenet" or (not config["freeze_stage1"] and saved)):
         baseline = Stage1Model(pretrained=False)
         checkpoint = torch.load(args.stage1_checkpoint, map_location="cpu", weights_only=True)
         baseline.load_state_dict(checkpoint["model"])
@@ -327,6 +379,12 @@ def main():
         print("Stage1 AUC column shows the zero-logit baseline for this experiment.", flush=True)
     val_set = TensorDataset(*val_set.tensors[:3], reference, *val_set.tensors[4:])
     tuning = not config["freeze_stage1"] and saved is None
+    cached_classifier = None
+    train_shared_head = relation_model or classification == "residual"
+    if relation_suite and label_free and config["freeze_stage1"] and train_shared_head:
+        # The label-free checkpoint supplies encoders but no trained classification head.
+        cached_classifier = stage1.shared_classifier
+        cached_classifier.requires_grad_(saved is None)
     if tuning:
         stage1.requires_grad_(True)
         if label_free:
@@ -334,17 +392,20 @@ def main():
             stage1.residual_predictors.requires_grad_(False)
         else:
             stage1.complement.requires_grad_(False)
-        if direct:
+        if direct or not train_shared_head:
             stage1.shared_classifier.requires_grad_(False)
         if shared_only:
             stage1.specific_encoders.requires_grad_(False)
     torch.manual_seed(config["seed"])
     shared, specific, base = val_set.tensors[:3]
     model = None
-    if not shared_only:
+    if relation_model:
+        model = RelationStage2Model(base.shape[-1], shared.shape[-1], specific.shape[-1],
+                                    config=config, gate_mode=gate_mode, classification=classification).to(device)
+    elif not shared_only:
         model = Stage2Model(base.shape[-1], shared.shape[-1], specific.shape[-1],
                             config["prototype_samples"], config["eps"],
-                            classification=experiment if direct else "residual", gate_mode=gate_mode).to(device)
+                            classification=classification, gate_mode=gate_mode).to(device)
     val_loader = DataLoader(val_set, batch_size=config["batch_size"])
     if saved:
         if model is not None:
@@ -352,15 +413,22 @@ def main():
     else:
         if model is not None:
             fit_anchors(model, train_set.tensors[0], train_set.tensors[4], config["ridge_gamma"])
-        train_loader = DataLoader(train_set, batch_size=config["batch_size"], shuffle=True)
+        if relation_model:
+            model.global_relation.copy_(positive_phi(train_set.tensors[4]))
+        shuffle_generator = torch.Generator().manual_seed(config["seed"]) if relation_suite else None
+        train_loader = DataLoader(train_set, batch_size=config["batch_size"], shuffle=True,
+                                  generator=shuffle_generator)
         groups = [] if shared_only else [{"params": [p for p in model.parameters() if p.requires_grad]}]
+        if cached_classifier is not None:
+            groups.append({"params": cached_classifier.parameters(), "lr": config["backbone_learning_rate"]})
         if tuning:
             raw = MRNetDataset(train_records, args.data_root, size)
             raw_val = MRNetDataset(val_records, args.data_root, size)
             live_val = DataLoader(raw_val, batch_size=config["feature_batch_size"],
                                   num_workers=config["workers"], collate_fn=collate_packed_views)
             train_loader = DataLoader(raw, batch_size=config["feature_batch_size"], shuffle=True,
-                                      num_workers=config["workers"], collate_fn=collate_packed_views)
+                                      num_workers=config["workers"], collate_fn=collate_packed_views,
+                                      generator=shuffle_generator)
             groups.append({"params": [p for p in stage1.parameters() if p.requires_grad],
                            "lr": config["backbone_learning_rate"]})
         optimizer = torch.optim.Adam(groups, lr=config["learning_rate"])
@@ -377,14 +445,17 @@ def main():
         epochs = [saved["epoch"]] if saved else range(1, config["epochs"] + 1)
         for epoch in epochs:
             if not saved:
-                train = run_epoch(model, train_loader, train_ids, device, config, "train", epoch, args.output, optimizer, stage1 if tuning else None, train_set.tensors[3])
+                train = run_epoch(model, train_loader, train_ids, device, config, "train", epoch,
+                                  args.output, optimizer, stage1 if tuning else None, train_set.tensors[3],
+                                  cached_classifier=cached_classifier)
                 write_metrics(writer, tb, train, "train", epoch)
             split = "test" if saved else "validation"
             if tuning:
                 val = run_epoch(model, live_val, val_ids, device, config, split, epoch,
                                 args.output, stage1=stage1, reference=reference)
             else:
-                val = run_epoch(model, val_loader, val_ids, device, config, split, epoch, args.output)
+                val = run_epoch(model, val_loader, val_ids, device, config, split, epoch, args.output,
+                                cached_classifier=cached_classifier)
             write_metrics(writer, tb, val, split, epoch)
             if model is not None:
                 write_metrics(writer, tb, prototype_metrics(model, args.output, epoch), "prototype", epoch)
@@ -397,7 +468,9 @@ def main():
                              optimizer=optimizer.state_dict(), scheduler=scheduler.state_dict(),
                              experiment=experiment, size=size, gate_mode=gate_mode,
                              from_scratch=from_scratch, imagenet_only=imagenet_only)
-                if experiment != "frozen":
+                if relation_suite:
+                    state["fusion"] = classification
+                if not config["freeze_stage1"] or cached_classifier is not None:
                     state["backbone"] = stage1.state_dict()
                 torch.save(state, args.output / "last.pt")
                 score = val["auc/final/Mean AUC"]

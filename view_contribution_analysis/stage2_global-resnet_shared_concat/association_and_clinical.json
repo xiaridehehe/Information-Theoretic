@@ -1,0 +1,1277 @@
+{
+  "checkpoint": "runs\\stage2_global-resnet_shared_concat\\best.pt",
+  "epoch": 21,
+  "split": "test",
+  "patients": 120,
+  "fusion": "shared_concat",
+  "gate": "cosine",
+  "ungated_source": "forced_equal_gate",
+  "reference_checkpoint": null,
+  "thresholds": {
+    "contribution_gap": 0.1,
+    "weight_gap": 0.05,
+    "saturation": 0.05
+  },
+  "clinical_preference": {},
+  "clinical_agreement": {},
+  "association": {
+    "Abnormal": {
+      "all": {
+        "gate_distribution": {
+          "n": 120,
+          "per_weight_near_zero": 0.0,
+          "per_weight_near_one": 0.0,
+          "patient_near_equal": 0.25833333333333336
+        },
+        "specific_branch_vs_shared_only": {
+          "improved": 0.475,
+          "harmed": 0.11666666666666667,
+          "unchanged": 0.4083333333333333,
+          "mean_bce_improvement": 0.21239010989665985
+        },
+        "all": {
+          "n": 120,
+          "correlations_defined": 120,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": -0.2,
+          "mean_within_patient_kendall": -0.1888888888888889,
+          "by_view": {
+            "ax": {
+              "spearman": 0.2160497256753941,
+              "kendall": 0.14985994397759103
+            },
+            "cor": {
+              "spearman": -0.15546912980068056,
+              "kendall": -0.10672268907563023
+            },
+            "sag": {
+              "spearman": 0.16123341898742966,
+              "kendall": 0.11064425770308123
+            }
+          },
+          "unique_max_n": 120,
+          "top1_agreement": 0.3333333333333333,
+          "top_set_overlap": 0.3333333333333333,
+          "contribution_gap_with_close_weights": 0.14166666666666666,
+          "unique_extremes_n": 120,
+          "mean_remove_high": -0.03209150210022926,
+          "mean_remove_low": -0.20069831609725952,
+          "mean_high_minus_low": 0.16860681772232056
+        },
+        "specific": {
+          "n": 120,
+          "correlations_defined": 120,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.3333333333333333,
+          "mean_within_patient_kendall": 0.2888888888888889,
+          "by_view": {
+            "ax": {
+              "spearman": -0.015681644558649906,
+              "kendall": -0.047619047619047616
+            },
+            "cor": {
+              "spearman": -0.1839363844711438,
+              "kendall": -0.12717086834733893
+            },
+            "sag": {
+              "spearman": 0.11395930272935618,
+              "kendall": 0.08095238095238094
+            }
+          },
+          "unique_max_n": 120,
+          "top1_agreement": 0.4166666666666667,
+          "top_set_overlap": 0.4166666666666667,
+          "contribution_gap_with_close_weights": 0.14166666666666666,
+          "unique_extremes_n": 120,
+          "mean_remove_high": 0.004851080942898989,
+          "mean_remove_low": 0.31518062949180603,
+          "mean_high_minus_low": -0.31032952666282654
+        },
+        "ungated": {
+          "n": 120,
+          "correlations_defined": 120,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.275,
+          "mean_within_patient_kendall": 0.25000000000000006,
+          "by_view": {
+            "ax": {
+              "spearman": -0.01395235780262518,
+              "kendall": -0.04621848739495798
+            },
+            "cor": {
+              "spearman": -0.1390374331550802,
+              "kendall": -0.09943977591036414
+            },
+            "sag": {
+              "spearman": 0.17520661157024792,
+              "kendall": 0.13137254901960782
+            }
+          },
+          "unique_max_n": 120,
+          "top1_agreement": 0.4083333333333333,
+          "top_set_overlap": 0.4083333333333333,
+          "contribution_gap_with_close_weights": 0.14166666666666666,
+          "unique_extremes_n": 120,
+          "mean_remove_high": -0.022707130759954453,
+          "mean_remove_low": 0.36911556124687195,
+          "mean_high_minus_low": -0.3918226957321167
+        },
+        "shapley": {
+          "n": 120,
+          "correlations_defined": 120,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.3333333333333333,
+          "mean_within_patient_kendall": 0.2888888888888889,
+          "by_view": {
+            "ax": {
+              "spearman": -0.030328495034377387,
+              "kendall": -0.07675070028011204
+            },
+            "cor": {
+              "spearman": -0.280984790610459,
+              "kendall": -0.19439775910364143
+            },
+            "sag": {
+              "spearman": 0.0497604000277797,
+              "kendall": 0.031092436974789913
+            }
+          },
+          "unique_max_n": 120,
+          "top1_agreement": 0.4166666666666667,
+          "top_set_overlap": 0.4166666666666667,
+          "contribution_gap_with_close_weights": 0.15,
+          "unique_extremes_n": 120,
+          "mean_remove_high": 0.049033619463443756,
+          "mean_remove_low": 0.2758576273918152,
+          "mean_high_minus_low": -0.22682403028011322
+        }
+      },
+      "positive": {
+        "gate_distribution": {
+          "n": 95,
+          "per_weight_near_zero": 0.0,
+          "per_weight_near_one": 0.0,
+          "patient_near_equal": 0.15789473684210525
+        },
+        "specific_branch_vs_shared_only": {
+          "improved": 0.42105263157894735,
+          "harmed": 0.06315789473684211,
+          "unchanged": 0.5157894736842106,
+          "mean_bce_improvement": -0.08412113785743713
+        },
+        "all": {
+          "n": 95,
+          "correlations_defined": 95,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": -0.3736842105263158,
+          "mean_within_patient_kendall": -0.3403508771929824,
+          "by_view": {
+            "ax": {
+              "spearman": 0.14707446808510638,
+              "kendall": 0.09742441209406494
+            },
+            "cor": {
+              "spearman": -0.1658454647256439,
+              "kendall": -0.11758118701007839
+            },
+            "sag": {
+              "spearman": -0.07834546472564391,
+              "kendall": -0.05173572228443449
+            }
+          },
+          "unique_max_n": 95,
+          "top1_agreement": 0.25263157894736843,
+          "top_set_overlap": 0.25263157894736843,
+          "contribution_gap_with_close_weights": 0.021052631578947368,
+          "unique_extremes_n": 95,
+          "mean_remove_high": -0.032190099358558655,
+          "mean_remove_low": 0.004604469984769821,
+          "mean_high_minus_low": -0.03679456561803818
+        },
+        "specific": {
+          "n": 95,
+          "correlations_defined": 95,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.45789473684210524,
+          "mean_within_patient_kendall": 0.3964912280701756,
+          "by_view": {
+            "ax": {
+              "spearman": -0.7078947368421054,
+              "kendall": -0.4974244120940649
+            },
+            "cor": {
+              "spearman": -0.11072228443449049,
+              "kendall": -0.08264277715565509
+            },
+            "sag": {
+              "spearman": -0.09960806270996642,
+              "kendall": -0.06248600223964165
+            }
+          },
+          "unique_max_n": 95,
+          "top1_agreement": 0.49473684210526314,
+          "top_set_overlap": 0.49473684210526314,
+          "contribution_gap_with_close_weights": 0.021052631578947368,
+          "unique_extremes_n": 95,
+          "mean_remove_high": -0.03203310817480087,
+          "mean_remove_low": -0.0336945615708828,
+          "mean_high_minus_low": 0.0016614524647593498
+        },
+        "ungated": {
+          "n": 95,
+          "correlations_defined": 95,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.37894736842105264,
+          "mean_within_patient_kendall": 0.3403508771929824,
+          "by_view": {
+            "ax": {
+              "spearman": -0.701301791713326,
+              "kendall": -0.4911534154535274
+            },
+            "cor": {
+              "spearman": -0.10032194848824189,
+              "kendall": -0.07816349384098543
+            },
+            "sag": {
+              "spearman": 0.02049272116461366,
+              "kendall": 0.022172452407614777
+            }
+          },
+          "unique_max_n": 95,
+          "top1_agreement": 0.4842105263157895,
+          "top_set_overlap": 0.4842105263157895,
+          "contribution_gap_with_close_weights": 0.021052631578947368,
+          "unique_extremes_n": 95,
+          "mean_remove_high": -0.03797027841210365,
+          "mean_remove_low": -0.044044770300388336,
+          "mean_high_minus_low": 0.006074497476220131
+        },
+        "shapley": {
+          "n": 95,
+          "correlations_defined": 95,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.45789473684210524,
+          "mean_within_patient_kendall": 0.3964912280701756,
+          "by_view": {
+            "ax": {
+              "spearman": -0.7345324748040313,
+              "kendall": -0.5426651735722284
+            },
+            "cor": {
+              "spearman": -0.24757838745800673,
+              "kendall": -0.17491601343784993
+            },
+            "sag": {
+              "spearman": -0.23006718924972006,
+              "kendall": -0.1507278835386338
+            }
+          },
+          "unique_max_n": 95,
+          "top1_agreement": 0.49473684210526314,
+          "top_set_overlap": 0.49473684210526314,
+          "contribution_gap_with_close_weights": 0.021052631578947368,
+          "unique_extremes_n": 95,
+          "mean_remove_high": -0.02716098167002201,
+          "mean_remove_low": -0.04848562180995941,
+          "mean_high_minus_low": 0.021324634552001953
+        }
+      },
+      "negative": {
+        "gate_distribution": {
+          "n": 25,
+          "per_weight_near_zero": 0.0,
+          "per_weight_near_one": 0.0,
+          "patient_near_equal": 0.64
+        },
+        "specific_branch_vs_shared_only": {
+          "improved": 0.68,
+          "harmed": 0.32,
+          "unchanged": 0.0,
+          "mean_bce_improvement": 1.3391327857971191
+        },
+        "all": {
+          "n": 25,
+          "correlations_defined": 25,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.46,
+          "mean_within_patient_kendall": 0.3866666666666667,
+          "by_view": {
+            "ax": {
+              "spearman": 0.5592307692307692,
+              "kendall": 0.37999999999999995
+            },
+            "cor": {
+              "spearman": -0.4053846153846154,
+              "kendall": -0.2933333333333333
+            },
+            "sag": {
+              "spearman": 0.34615384615384615,
+              "kendall": 0.2666666666666666
+            }
+          },
+          "unique_max_n": 25,
+          "top1_agreement": 0.64,
+          "top_set_overlap": 0.64,
+          "contribution_gap_with_close_weights": 0.6,
+          "unique_extremes_n": 25,
+          "mean_remove_high": -0.031716812402009964,
+          "mean_remove_low": -0.980849027633667,
+          "mean_high_minus_low": 0.9491320848464966
+        },
+        "specific": {
+          "n": 25,
+          "correlations_defined": 25,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": -0.14,
+          "mean_within_patient_kendall": -0.11999999999999998,
+          "by_view": {
+            "ax": {
+              "spearman": 0.21153846153846154,
+              "kendall": 0.14666666666666664
+            },
+            "cor": {
+              "spearman": -0.45461538461538464,
+              "kendall": -0.3266666666666666
+            },
+            "sag": {
+              "spearman": 0.3446153846153846,
+              "kendall": 0.24666666666666665
+            }
+          },
+          "unique_max_n": 25,
+          "top1_agreement": 0.12,
+          "top_set_overlap": 0.12,
+          "contribution_gap_with_close_weights": 0.6,
+          "unique_extremes_n": 25,
+          "mean_remove_high": 0.14501100778579712,
+          "mean_remove_low": 1.6409062147140503,
+          "mean_high_minus_low": -1.495895266532898
+        },
+        "ungated": {
+          "n": 25,
+          "correlations_defined": 25,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": -0.12,
+          "mean_within_patient_kendall": -0.09333333333333332,
+          "by_view": {
+            "ax": {
+              "spearman": 0.12923076923076923,
+              "kendall": 0.08666666666666664
+            },
+            "cor": {
+              "spearman": -0.44230769230769235,
+              "kendall": -0.3133333333333333
+            },
+            "sag": {
+              "spearman": 0.3153846153846154,
+              "kendall": 0.2133333333333333
+            }
+          },
+          "unique_max_n": 25,
+          "top1_agreement": 0.12,
+          "top_set_overlap": 0.12,
+          "contribution_gap_with_close_weights": 0.6,
+          "unique_extremes_n": 25,
+          "mean_remove_high": 0.03529283404350281,
+          "mean_remove_low": 1.9391249418258667,
+          "mean_high_minus_low": -1.9038320779800415
+        },
+        "shapley": {
+          "n": 25,
+          "correlations_defined": 25,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": -0.14,
+          "mean_within_patient_kendall": -0.11999999999999998,
+          "by_view": {
+            "ax": {
+              "spearman": 0.20923076923076922,
+              "kendall": 0.11999999999999998
+            },
+            "cor": {
+              "spearman": -0.6423076923076922,
+              "kendall": -0.4599999999999999
+            },
+            "sag": {
+              "spearman": 0.3661538461538461,
+              "kendall": 0.25333333333333324
+            }
+          },
+          "unique_max_n": 25,
+          "top1_agreement": 0.12,
+          "top_set_overlap": 0.12,
+          "contribution_gap_with_close_weights": 0.64,
+          "unique_extremes_n": 25,
+          "mean_remove_high": 0.3385730981826782,
+          "mean_remove_low": 1.5083622932434082,
+          "mean_high_minus_low": -1.1697889566421509
+        }
+      }
+    },
+    "ACL Tear": {
+      "all": {
+        "gate_distribution": {
+          "n": 120,
+          "per_weight_near_zero": 0.0,
+          "per_weight_near_one": 0.0,
+          "patient_near_equal": 0.9583333333333334
+        },
+        "specific_branch_vs_shared_only": {
+          "improved": 0.8833333333333333,
+          "harmed": 0.11666666666666667,
+          "unchanged": 0.0,
+          "mean_bce_improvement": 0.7488775253295898
+        },
+        "all": {
+          "n": 120,
+          "correlations_defined": 120,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.14700846792814623,
+          "mean_within_patient_kendall": 0.13605441586479755,
+          "by_view": {
+            "ax": {
+              "spearman": 0.2898187374123202,
+              "kendall": 0.19327731092436973
+            },
+            "cor": {
+              "spearman": 0.08259793376973956,
+              "kendall": 0.06442079930793979
+            },
+            "sag": {
+              "spearman": 0.33122868331141814,
+              "kendall": 0.2246549783673276
+            }
+          },
+          "unique_max_n": 120,
+          "top1_agreement": 0.525,
+          "top_set_overlap": 0.525,
+          "contribution_gap_with_close_weights": 0.7833333333333333,
+          "unique_extremes_n": 120,
+          "mean_remove_high": -0.024693870916962624,
+          "mean_remove_low": 0.11092842370271683,
+          "mean_high_minus_low": -0.1356222778558731
+        },
+        "specific": {
+          "n": 120,
+          "correlations_defined": 120,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.1553418012614796,
+          "mean_within_patient_kendall": 0.14716552697590865,
+          "by_view": {
+            "ax": {
+              "spearman": -0.18869365928189452,
+              "kendall": -0.1249299719887955
+            },
+            "cor": {
+              "spearman": 0.04676135792372656,
+              "kendall": 0.0389238502764674
+            },
+            "sag": {
+              "spearman": 0.33425853190266974,
+              "kendall": 0.2260452135645216
+            }
+          },
+          "unique_max_n": 120,
+          "top1_agreement": 0.525,
+          "top_set_overlap": 0.525,
+          "contribution_gap_with_close_weights": 0.7333333333333333,
+          "unique_extremes_n": 120,
+          "mean_remove_high": -0.23827917873859406,
+          "mean_remove_low": 0.28258076310157776,
+          "mean_high_minus_low": -0.520859956741333
+        },
+        "ungated": {
+          "n": 120,
+          "correlations_defined": 120,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.16032576968942389,
+          "mean_within_patient_kendall": 0.15368905261021293,
+          "by_view": {
+            "ax": {
+              "spearman": -0.09640252795333008,
+              "kendall": -0.06274509803921567
+            },
+            "cor": {
+              "spearman": 0.0497203018456352,
+              "kendall": 0.04173416716032469
+            },
+            "sag": {
+              "spearman": 0.3459591942000699,
+              "kendall": 0.23150785263238413
+            }
+          },
+          "unique_max_n": 120,
+          "top1_agreement": 0.525,
+          "top_set_overlap": 0.525,
+          "contribution_gap_with_close_weights": 0.7083333333333334,
+          "unique_extremes_n": 120,
+          "mean_remove_high": -0.27996984124183655,
+          "mean_remove_low": 0.25319090485572815,
+          "mean_high_minus_low": -0.5331608057022095
+        },
+        "shapley": {
+          "n": 120,
+          "correlations_defined": 120,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.10833333333333334,
+          "mean_within_patient_kendall": 0.1,
+          "by_view": {
+            "ax": {
+              "spearman": -0.5216334467671365,
+              "kendall": -0.3602240896358543
+            },
+            "cor": {
+              "spearman": -0.02868949232585596,
+              "kendall": -0.022969187675070026
+            },
+            "sag": {
+              "spearman": 0.31075074657962354,
+              "kendall": 0.1857142857142857
+            }
+          },
+          "unique_max_n": 120,
+          "top1_agreement": 0.525,
+          "top_set_overlap": 0.525,
+          "contribution_gap_with_close_weights": 0.8083333333333333,
+          "unique_extremes_n": 120,
+          "mean_remove_high": -0.17149025201797485,
+          "mean_remove_low": 0.5345253348350525,
+          "mean_high_minus_low": -0.7060156464576721
+        }
+      },
+      "positive": {
+        "gate_distribution": {
+          "n": 54,
+          "per_weight_near_zero": 0.0,
+          "per_weight_near_one": 0.0,
+          "patient_near_equal": 0.9259259259259259
+        },
+        "specific_branch_vs_shared_only": {
+          "improved": 0.8148148148148148,
+          "harmed": 0.18518518518518517,
+          "unchanged": 0.0,
+          "mean_bce_improvement": 1.5347750186920166
+        },
+        "all": {
+          "n": 54,
+          "correlations_defined": 54,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": -0.5277777777777778,
+          "mean_within_patient_kendall": -0.48148148148148145,
+          "by_view": {
+            "ax": {
+              "spearman": -0.6766152086906804,
+              "kendall": -0.4675052410901467
+            },
+            "cor": {
+              "spearman": 0.36680007623403843,
+              "kendall": 0.2662473794549266
+            },
+            "sag": {
+              "spearman": -0.24246235944349148,
+              "kendall": -0.1628232005590496
+            }
+          },
+          "unique_max_n": 54,
+          "top1_agreement": 0.09259259259259259,
+          "top_set_overlap": 0.09259259259259259,
+          "contribution_gap_with_close_weights": 0.5370370370370371,
+          "unique_extremes_n": 54,
+          "mean_remove_high": -1.503191351890564,
+          "mean_remove_low": 0.39127442240715027,
+          "mean_high_minus_low": -1.894465684890747
+        },
+        "specific": {
+          "n": 54,
+          "correlations_defined": 54,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": -0.48148148148148145,
+          "mean_within_patient_kendall": -0.4320987654320988,
+          "by_view": {
+            "ax": {
+              "spearman": -0.3822755860491709,
+              "kendall": -0.2452830188679245
+            },
+            "cor": {
+              "spearman": 0.2898036973508671,
+              "kendall": 0.21174004192872115
+            },
+            "sag": {
+              "spearman": -0.25084810367829236,
+              "kendall": -0.16701607267645002
+            }
+          },
+          "unique_max_n": 54,
+          "top1_agreement": 0.1111111111111111,
+          "top_set_overlap": 0.1111111111111111,
+          "contribution_gap_with_close_weights": 0.7962962962962963,
+          "unique_extremes_n": 54,
+          "mean_remove_high": -0.9470610618591309,
+          "mean_remove_low": 0.7858238816261292,
+          "mean_high_minus_low": -1.7328851222991943
+        },
+        "ungated": {
+          "n": 54,
+          "correlations_defined": 54,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": -0.48148148148148145,
+          "mean_within_patient_kendall": -0.4320987654320988,
+          "by_view": {
+            "ax": {
+              "spearman": -0.35879550219172857,
+              "kendall": -0.22152341020265548
+            },
+            "cor": {
+              "spearman": 0.29033733562035446,
+              "kendall": 0.21313766596785463
+            },
+            "sag": {
+              "spearman": -0.24749380598437198,
+              "kendall": -0.16841369671558348
+            }
+          },
+          "unique_max_n": 54,
+          "top1_agreement": 0.1111111111111111,
+          "top_set_overlap": 0.1111111111111111,
+          "contribution_gap_with_close_weights": 0.7407407407407407,
+          "unique_extremes_n": 54,
+          "mean_remove_high": -1.1054210662841797,
+          "mean_remove_low": 0.7604581117630005,
+          "mean_high_minus_low": -1.865878939628601
+        },
+        "shapley": {
+          "n": 54,
+          "correlations_defined": 54,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": -0.48148148148148145,
+          "mean_within_patient_kendall": -0.4320987654320988,
+          "by_view": {
+            "ax": {
+              "spearman": -0.5270440251572327,
+              "kendall": -0.3529000698812019
+            },
+            "cor": {
+              "spearman": 0.36169239565465977,
+              "kendall": 0.2690426275331935
+            },
+            "sag": {
+              "spearman": -0.04585477415666094,
+              "kendall": -0.011879804332634521
+            }
+          },
+          "unique_max_n": 54,
+          "top1_agreement": 0.1111111111111111,
+          "top_set_overlap": 0.1111111111111111,
+          "contribution_gap_with_close_weights": 0.9074074074074074,
+          "unique_extremes_n": 54,
+          "mean_remove_high": -0.6699901819229126,
+          "mean_remove_low": 1.3435766696929932,
+          "mean_high_minus_low": -2.0135669708251953
+        }
+      },
+      "negative": {
+        "gate_distribution": {
+          "n": 66,
+          "per_weight_near_zero": 0.0,
+          "per_weight_near_one": 0.0,
+          "patient_near_equal": 0.9848484848484849
+        },
+        "specific_branch_vs_shared_only": {
+          "improved": 0.9393939393939394,
+          "harmed": 0.06060606060606061,
+          "unchanged": 0.0,
+          "mean_bce_improvement": 0.10587061941623688
+        },
+        "all": {
+          "n": 66,
+          "correlations_defined": 66,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.6991063053239023,
+          "mean_within_patient_kendall": 0.6413110591481168,
+          "by_view": {
+            "ax": {
+              "spearman": 0.10756705980586578,
+              "kendall": 0.0675990675990676
+            },
+            "cor": {
+              "spearman": -0.4189824858894966,
+              "kendall": -0.3327628404321722
+            },
+            "sag": {
+              "spearman": -0.41313583168519324,
+              "kendall": -0.3128246771983186
+            }
+          },
+          "unique_max_n": 66,
+          "top1_agreement": 0.8787878787878788,
+          "top_set_overlap": 0.8787878787878788,
+          "contribution_gap_with_close_weights": 0.9848484848484849,
+          "unique_extremes_n": 66,
+          "mean_remove_high": 1.184985876083374,
+          "mean_remove_low": -0.11844553798437119,
+          "mean_high_minus_low": 1.303431510925293
+        },
+        "specific": {
+          "n": 66,
+          "correlations_defined": 66,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.6763790325966296,
+          "mean_within_patient_kendall": 0.6211090389460967,
+          "by_view": {
+            "ax": {
+              "spearman": -0.06961695021396516,
+              "kendall": -0.04801864801864801
+            },
+            "cor": {
+              "spearman": -0.3908672862318403,
+              "kendall": -0.3114374280754879
+            },
+            "sag": {
+              "spearman": -0.4254309184462291,
+              "kendall": -0.3260302643195183
+            }
+          },
+          "unique_max_n": 66,
+          "top1_agreement": 0.8636363636363636,
+          "top_set_overlap": 0.8636363636363636,
+          "contribution_gap_with_close_weights": 0.6818181818181818,
+          "unique_extremes_n": 66,
+          "mean_remove_high": 0.34163329005241394,
+          "mean_remove_low": -0.12916365265846252,
+          "mean_high_minus_low": 0.47079694271087646
+        },
+        "ungated": {
+          "n": 66,
+          "correlations_defined": 66,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.6854407933747101,
+          "mean_within_patient_kendall": 0.6329699946448316,
+          "by_view": {
+            "ax": {
+              "spearman": -0.05917962634380546,
+              "kendall": -0.04055944055944056
+            },
+            "cor": {
+              "spearman": -0.39508008454933047,
+              "kendall": -0.316048747210702
+            },
+            "sag": {
+              "spearman": -0.38485395604623057,
+              "kendall": -0.29957100164187833
+            }
+          },
+          "unique_max_n": 66,
+          "top1_agreement": 0.8636363636363636,
+          "top_set_overlap": 0.8636363636363636,
+          "contribution_gap_with_close_weights": 0.6818181818181818,
+          "unique_extremes_n": 66,
+          "mean_remove_high": 0.395399272441864,
+          "mean_remove_low": -0.16184580326080322,
+          "mean_high_minus_low": 0.5572450757026672
+        },
+        "shapley": {
+          "n": 66,
+          "correlations_defined": 66,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.5909090909090909,
+          "mean_within_patient_kendall": 0.5353535353535354,
+          "by_view": {
+            "ax": {
+              "spearman": -0.11387120342344224,
+              "kendall": -0.08438228438228439
+            },
+            "cor": {
+              "spearman": -0.44949378979229726,
+              "kendall": -0.337995337995338
+            },
+            "sag": {
+              "spearman": -0.6006262394322097,
+              "kendall": -0.41538461538461535
+            }
+          },
+          "unique_max_n": 66,
+          "top1_agreement": 0.8636363636363636,
+          "top_set_overlap": 0.8636363636363636,
+          "contribution_gap_with_close_weights": 0.7272727272727273,
+          "unique_extremes_n": 66,
+          "mean_remove_high": 0.23637337982654572,
+          "mean_remove_low": -0.1274256408214569,
+          "mean_high_minus_low": 0.3637990355491638
+        }
+      }
+    },
+    "Meniscus Tear": {
+      "all": {
+        "gate_distribution": {
+          "n": 120,
+          "per_weight_near_zero": 0.0,
+          "per_weight_near_one": 0.0,
+          "patient_near_equal": 0.225
+        },
+        "specific_branch_vs_shared_only": {
+          "improved": 0.7,
+          "harmed": 0.3,
+          "unchanged": 0.0,
+          "mean_bce_improvement": 0.03153185918927193
+        },
+        "all": {
+          "n": 120,
+          "correlations_defined": 120,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": -0.28660254037844385,
+          "mean_within_patient_kendall": -0.24553854698166155,
+          "by_view": {
+            "ax": {
+              "spearman": 0.04537815126050419,
+              "kendall": 0.032773109243697474
+            },
+            "cor": {
+              "spearman": 0.21598293867655255,
+              "kendall": 0.1435632576444422
+            },
+            "sag": {
+              "spearman": -0.11123762321168136,
+              "kendall": -0.0670892388283632
+            }
+          },
+          "unique_max_n": 120,
+          "top1_agreement": 0.14166666666666666,
+          "top_set_overlap": 0.14166666666666666,
+          "contribution_gap_with_close_weights": 0.175,
+          "unique_extremes_n": 120,
+          "mean_remove_high": -0.15199381113052368,
+          "mean_remove_low": -0.7317354679107666,
+          "mean_high_minus_low": 0.5797417163848877
+        },
+        "specific": {
+          "n": 120,
+          "correlations_defined": 106,
+          "correlations_undefined": 14,
+          "contribution_all_equal": 14,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.08811081096373218,
+          "mean_within_patient_kendall": 0.09278334142191265,
+          "by_view": {
+            "ax": {
+              "spearman": 0.09088431928979152,
+              "kendall": 0.04906353307561457
+            },
+            "cor": {
+              "spearman": 0.21131137716771958,
+              "kendall": 0.14205359021956668
+            },
+            "sag": {
+              "spearman": -0.11524560085816526,
+              "kendall": -0.07685387179091115
+            }
+          },
+          "unique_max_n": 106,
+          "top1_agreement": 0.3490566037735849,
+          "top_set_overlap": 0.425,
+          "contribution_gap_with_close_weights": 0.041666666666666664,
+          "unique_extremes_n": 120,
+          "mean_remove_high": 0.010275101289153099,
+          "mean_remove_low": -0.17424249649047852,
+          "mean_high_minus_low": 0.18451756238937378
+        },
+        "ungated": {
+          "n": 120,
+          "correlations_defined": 107,
+          "correlations_undefined": 13,
+          "contribution_all_equal": 13,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.05366046496076912,
+          "mean_within_patient_kendall": 0.05967798549476225,
+          "by_view": {
+            "ax": {
+              "spearman": 0.15116265997895784,
+              "kendall": 0.0959238088715697
+            },
+            "cor": {
+              "spearman": 0.20996346048865183,
+              "kendall": 0.14497616574179437
+            },
+            "sag": {
+              "spearman": -0.08187618114517574,
+              "kendall": -0.04841789106553621
+            }
+          },
+          "unique_max_n": 106,
+          "top1_agreement": 0.3113207547169811,
+          "top_set_overlap": 0.38333333333333336,
+          "contribution_gap_with_close_weights": 0.041666666666666664,
+          "unique_extremes_n": 120,
+          "mean_remove_high": -0.15360355377197266,
+          "mean_remove_low": -0.4389835298061371,
+          "mean_high_minus_low": 0.28537997603416443
+        },
+        "shapley": {
+          "n": 120,
+          "correlations_defined": 106,
+          "correlations_undefined": 14,
+          "contribution_all_equal": 14,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.1169992810249687,
+          "mean_within_patient_kendall": 0.12783500242657378,
+          "by_view": {
+            "ax": {
+              "spearman": -0.017813956494117975,
+              "kendall": -0.03270438082696664
+            },
+            "cor": {
+              "spearman": 0.21162363775501458,
+              "kendall": 0.14168204611063812
+            },
+            "sag": {
+              "spearman": -0.1547713379356911,
+              "kendall": -0.10462849078532085
+            }
+          },
+          "unique_max_n": 106,
+          "top1_agreement": 0.3490566037735849,
+          "top_set_overlap": 0.425,
+          "contribution_gap_with_close_weights": 0.041666666666666664,
+          "unique_extremes_n": 120,
+          "mean_remove_high": 0.12462321668863297,
+          "mean_remove_low": -0.13443155586719513,
+          "mean_high_minus_low": 0.2590547800064087
+        }
+      },
+      "positive": {
+        "gate_distribution": {
+          "n": 52,
+          "per_weight_near_zero": 0.0,
+          "per_weight_near_one": 0.0,
+          "patient_near_equal": 0.07692307692307693
+        },
+        "specific_branch_vs_shared_only": {
+          "improved": 0.9038461538461539,
+          "harmed": 0.09615384615384616,
+          "unchanged": 0.0,
+          "mean_bce_improvement": 1.1071372032165527
+        },
+        "all": {
+          "n": 52,
+          "correlations_defined": 52,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": -0.04807692307692308,
+          "mean_within_patient_kendall": -0.025641025641025644,
+          "by_view": {
+            "ax": {
+              "spearman": -0.423119610688978,
+              "kendall": -0.2956259426847662
+            },
+            "cor": {
+              "spearman": 0.2440023905062751,
+              "kendall": 0.1568627450980392
+            },
+            "sag": {
+              "spearman": 0.11628105523777,
+              "kendall": 0.0904977375565611
+            }
+          },
+          "unique_max_n": 52,
+          "top1_agreement": 0.25,
+          "top_set_overlap": 0.25,
+          "contribution_gap_with_close_weights": 0.07692307692307693,
+          "unique_extremes_n": 52,
+          "mean_remove_high": 0.19775986671447754,
+          "mean_remove_low": -2.0582916736602783,
+          "mean_high_minus_low": 2.256051540374756
+        },
+        "specific": {
+          "n": 52,
+          "correlations_defined": 52,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.5769230769230769,
+          "mean_within_patient_kendall": 0.5256410256410257,
+          "by_view": {
+            "ax": {
+              "spearman": -0.7753777853666866,
+              "kendall": -0.5942684766214178
+            },
+            "cor": {
+              "spearman": 0.1453940066592675,
+              "kendall": 0.08748114630467572
+            },
+            "sag": {
+              "spearman": 0.2190728250661658,
+              "kendall": 0.1478129713423831
+            }
+          },
+          "unique_max_n": 52,
+          "top1_agreement": 0.6153846153846154,
+          "top_set_overlap": 0.6153846153846154,
+          "contribution_gap_with_close_weights": 0.07692307692307693,
+          "unique_extremes_n": 52,
+          "mean_remove_high": 0.7270747423171997,
+          "mean_remove_low": -0.18780158460140228,
+          "mean_high_minus_low": 0.9148763418197632
+        },
+        "ungated": {
+          "n": 52,
+          "correlations_defined": 52,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.3942307692307692,
+          "mean_within_patient_kendall": 0.3846153846153845,
+          "by_view": {
+            "ax": {
+              "spearman": -0.7680355160932297,
+              "kendall": -0.579185520361991
+            },
+            "cor": {
+              "spearman": 0.17057969777170667,
+              "kendall": 0.11463046757164404
+            },
+            "sag": {
+              "spearman": 0.34662340988645096,
+              "kendall": 0.24434389140271492
+            }
+          },
+          "unique_max_n": 52,
+          "top1_agreement": 0.4807692307692308,
+          "top_set_overlap": 0.4807692307692308,
+          "contribution_gap_with_close_weights": 0.07692307692307693,
+          "unique_extremes_n": 52,
+          "mean_remove_high": 0.7216762900352478,
+          "mean_remove_low": -0.24154843389987946,
+          "mean_high_minus_low": 0.9632247686386108
+        },
+        "shapley": {
+          "n": 52,
+          "correlations_defined": 52,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": 0.5769230769230769,
+          "mean_within_patient_kendall": 0.5256410256410257,
+          "by_view": {
+            "ax": {
+              "spearman": -0.7878425680867412,
+              "kendall": -0.61236802413273
+            },
+            "cor": {
+              "spearman": 0.15230939981217448,
+              "kendall": 0.10105580693815988
+            },
+            "sag": {
+              "spearman": 0.07982583454281568,
+              "kendall": 0.05279034690799397
+            }
+          },
+          "unique_max_n": 52,
+          "top1_agreement": 0.6153846153846154,
+          "top_set_overlap": 0.6153846153846154,
+          "contribution_gap_with_close_weights": 0.07692307692307693,
+          "unique_extremes_n": 52,
+          "mean_remove_high": 0.8549675345420837,
+          "mean_remove_low": -0.17478349804878235,
+          "mean_high_minus_low": 1.029750943183899
+        }
+      },
+      "negative": {
+        "gate_distribution": {
+          "n": 68,
+          "per_weight_near_zero": 0.0,
+          "per_weight_near_one": 0.0,
+          "patient_near_equal": 0.3382352941176471
+        },
+        "specific_branch_vs_shared_only": {
+          "improved": 0.5441176470588235,
+          "harmed": 0.45588235294117646,
+          "unchanged": 0.0,
+          "mean_bce_improvement": -0.7909898161888123
+        },
+        "all": {
+          "n": 68,
+          "correlations_defined": 68,
+          "correlations_undefined": 0,
+          "contribution_all_equal": 0,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": -0.4690044830207833,
+          "mean_within_patient_kendall": -0.4136954750656771,
+          "by_view": {
+            "ax": {
+              "spearman": -0.15016986677863875,
+              "kendall": -0.10359964881474976
+            },
+            "cor": {
+              "spearman": -0.32071284078675566,
+              "kendall": -0.23314261132141417
+            },
+            "sag": {
+              "spearman": 0.06637434378616842,
+              "kendall": 0.06075372813255443
+            }
+          },
+          "unique_max_n": 68,
+          "top1_agreement": 0.058823529411764705,
+          "top_set_overlap": 0.058823529411764705,
+          "contribution_gap_with_close_weights": 0.25,
+          "unique_extremes_n": 68,
+          "mean_remove_high": -0.4194524884223938,
+          "mean_remove_low": 0.2826898694038391,
+          "mean_high_minus_low": -0.7021422982215881
+        },
+        "specific": {
+          "n": 68,
+          "correlations_defined": 54,
+          "correlations_undefined": 14,
+          "contribution_all_equal": 14,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": -0.38259729699711825,
+          "mean_within_patient_kendall": -0.324042576715011,
+          "by_view": {
+            "ax": {
+              "spearman": 0.5621885347493307,
+              "kendall": 0.3326601112252778
+            },
+            "cor": {
+              "spearman": -0.1972694786953697,
+              "kendall": -0.1341309291780202
+            },
+            "sag": {
+              "spearman": 0.42356835920396557,
+              "kendall": 0.2917756084947153
+            }
+          },
+          "unique_max_n": 54,
+          "top1_agreement": 0.09259259259259259,
+          "top_set_overlap": 0.27941176470588236,
+          "contribution_gap_with_close_weights": 0.014705882352941176,
+          "unique_extremes_n": 68,
+          "mean_remove_high": -0.5378658175468445,
+          "mean_remove_low": -0.16387377679347992,
+          "mean_high_minus_low": -0.37399208545684814
+        },
+        "ungated": {
+          "n": 68,
+          "correlations_defined": 55,
+          "correlations_undefined": 13,
+          "contribution_all_equal": 13,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": -0.26833327725814005,
+          "mean_within_patient_kendall": -0.24753555549200795,
+          "by_view": {
+            "ax": {
+              "spearman": 0.588128532636701,
+              "kendall": 0.3651994949015264
+            },
+            "cor": {
+              "spearman": -0.18464521986019009,
+              "kendall": -0.1257659554467153
+            },
+            "sag": {
+              "spearman": 0.4559703712061388,
+              "kendall": 0.32346118011517777
+            }
+          },
+          "unique_max_n": 54,
+          "top1_agreement": 0.14814814814814814,
+          "top_set_overlap": 0.3088235294117647,
+          "contribution_gap_with_close_weights": 0.014705882352941176,
+          "unique_extremes_n": 68,
+          "mean_remove_high": -0.8229352235794067,
+          "mean_remove_low": -0.5899633765220642,
+          "mean_high_minus_low": -0.2329719364643097
+        },
+        "shapley": {
+          "n": 68,
+          "correlations_defined": 54,
+          "correlations_undefined": 14,
+          "contribution_all_equal": 14,
+          "weight_all_equal": 0,
+          "mean_within_patient_spearman": -0.3258903002102466,
+          "mean_within_patient_kendall": -0.25523746437252803,
+          "by_view": {
+            "ax": {
+              "spearman": 0.5606195478500495,
+              "kendall": 0.3298191557405702
+            },
+            "cor": {
+              "spearman": -0.20945078298392106,
+              "kendall": -0.14298421735164424
+            },
+            "sag": {
+              "spearman": 0.3686191060489466,
+              "kendall": 0.24407199928630546
+            }
+          },
+          "unique_max_n": 54,
+          "top1_agreement": 0.09259259259259259,
+          "top_set_overlap": 0.27941176470588236,
+          "contribution_gap_with_close_weights": 0.014705882352941176,
+          "unique_extremes_n": 68,
+          "mean_remove_high": -0.4338753819465637,
+          "mean_remove_low": -0.10357420891523361,
+          "mean_high_minus_low": -0.3303011655807495
+        }
+      }
+    }
+  },
+  "interpretation": {
+    "full_view": "Zero shared feature before fusion and projected specific Value; recompute native gates and base.",
+    "specific_view": "Keep shared features, base logits and native gates; zero projected specific Value.",
+    "shared_only": "Original classifier evaluated with all specific Values zero.",
+    "specific_only": "Zero shared contribution and use original classifier biases and full native gates.",
+    "residual_logit": "Final minus the original classifier evaluated with all specific Values zero.",
+    "base_logit": "Native backbone classifier output; for label-free shared_concat the head is unsupervised.",
+    "auc_gate_ties": "Highest and lowest gate AUC use first view in ax, cor, sag order for ties; association excludes tied extremes.",
+    "caveat": "Interventions measure sensitivity to feature masking; masked inputs may be out of distribution. Labels are used only for evaluation."
+  }
+}

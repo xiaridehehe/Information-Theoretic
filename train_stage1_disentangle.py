@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import shutil
 from tempfile import NamedTemporaryFile
 
 import numpy as np
@@ -66,7 +67,7 @@ def reference_cache(args, records, teacher_name, device):
     return dict(zip(ids, features))
 
 
-def run_epoch(model, batches, references, device, config, tb, split, epoch, optimizer=None):
+def run_epoch(model, batches, references, device, config, tb, split, epoch, optimizer=None, *, bf16=False):
     training = optimizer is not None
     model.train(training)
     totals = defaultdict(float)
@@ -78,8 +79,9 @@ def run_epoch(model, batches, references, device, config, tb, split, epoch, opti
             reference = dict(zip(PLANES, target.unbind(dim=1)))
             if training:
                 optimizer.zero_grad(set_to_none=True)
-            output = model(slices.to(device), counts)
-            total, raw, weighted, prediction, residual = disentangle_losses(output, reference, config)
+            with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=bf16):
+                output = model(slices.to(device), counts)
+                total, raw, weighted, prediction, residual = disentangle_losses(output, reference, config)
             if not total.isfinite():
                 raise FloatingPointError(f"Nonfinite loss in {split}, epoch {epoch}, batch {step + 1}")
             if training:
@@ -178,12 +180,18 @@ def main(grouped_holdout=None):
     parser.add_argument("--lr", type=float, default=1e-5)
     parser.add_argument("--validation-fraction", type=float, default=0.1)
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    parser.add_argument("--bf16", action="store_true", help="Use CUDA bfloat16 autocast to reduce activation memory")
+    parser.add_argument("--resume", type=Path, help="Continue from last.pt in a new output directory")
     probe_options = parser.add_mutually_exclusive_group()
     probe_options.add_argument("--skip-probe", action="store_true", help="Train using metadata without labels")
     probe_options.add_argument("--probe-checkpoint", type=Path, help="Evaluate probes on an existing checkpoint")
     args = parser.parse_args()
     torch.manual_seed(args.seed)
     device = torch.device(args.device)
+    if args.bf16 and (device.type != "cuda" or not torch.cuda.is_bf16_supported()):
+        parser.error("--bf16 requires a CUDA device with bfloat16 support")
+    if args.resume and args.probe_checkpoint:
+        parser.error("--resume and --probe-checkpoint cannot be used together")
     metadata = args.metadata or args.data_root / "MRNet_Multilabel_Metadata.xlsx"
     if args.probe_checkpoint:
         checkpoint = torch.load(args.probe_checkpoint, map_location="cpu", weights_only=True)
@@ -203,6 +211,21 @@ def main(grouped_holdout=None):
     for key in ("shared_mode", "teacher_model"):
         if getattr(args, key) is not None:
             config[key] = getattr(args, key)
+    resumed = torch.load(args.resume, map_location="cpu", weights_only=True) if args.resume else None
+    start_epoch = 1
+    if resumed is not None:
+        if args.config and config != resumed["config"]:
+            parser.error("resume config must match the saved training config")
+        for key in ("shared_mode", "teacher_model"):
+            if getattr(args, key) is not None and getattr(args, key) != resumed["config"][key]:
+                parser.error(f"--{key.replace('_', '-')} must match the checkpoint")
+        config = resumed["config"]
+        args.size = resumed["size"]
+        start_epoch = resumed["epoch"] + 1
+        if args.epochs < start_epoch:
+            parser.error("--epochs is the total target epoch and must exceed the saved epoch")
+        if "total_epochs" in resumed and args.epochs != resumed["total_epochs"]:
+            parser.error("--epochs must match the checkpoint's saved scheduler horizon")
     if config["shared_mode"] not in ("global", "pairwise") or config["teacher_model"] not in TEACHER_DIMS:
         parser.error("invalid shared_mode or teacher_model")
     for key, value in config.items():
@@ -222,7 +245,16 @@ def main(grouped_holdout=None):
         parser.error(f"need at least {2 * minimum} training exams for the holdout")
     count = min(len(train) - minimum, max(minimum, round(len(train) * args.validation_fraction)))
     order = torch.randperm(len(train), generator=torch.Generator().manual_seed(args.seed)).tolist()
-    if grouped_holdout is None:
+    if resumed is not None:
+        saved_ids = set(resumed["validation_ids"])
+        by_id = {row["Patient ID"]: row for row in train}
+        if not saved_ids.issubset(by_id):
+            parser.error("resume metadata is missing validation IDs from the checkpoint")
+        validation = [by_id[patient] for patient in resumed["validation_ids"]]
+        fit = [row for row in train if row["Patient ID"] not in saved_ids]
+        if min(len(fit), len(validation)) < minimum:
+            parser.error("saved split does not contain enough training and validation exams")
+    elif grouped_holdout is None:
         fit = [train[i] for i in order[count:]]
         validation = [train[i] for i in order[:count]]
     else:
@@ -234,27 +266,59 @@ def main(grouped_holdout=None):
         references = reference_cache(args, train, config["teacher_model"], device)
         fit_loader = loader(args, fit, augment=True)
         val_loader = loader(args, validation)
-        model = DisentangleModel(config["shared_mode"], config["teacher_model"]).to(device)
+        model = DisentangleModel(config["shared_mode"], config["teacher_model"], pretrained=resumed is None).to(device)
+        if resumed is not None:
+            model.load_state_dict(resumed["model"])
         optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
         scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
+        if resumed is not None and "optimizer" in resumed and "scheduler" in resumed:
+            optimizer.load_state_dict(resumed["optimizer"])
+            scheduler.load_state_dict(resumed["scheduler"])
+        elif resumed is not None:
+            lr = args.lr * (1 + math.cos(math.pi * resumed["epoch"] / args.epochs)) / 2
+            optimizer.param_groups[0]["lr"] = lr
+            scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs - resumed["epoch"])
+            print(f"Legacy checkpoint: starting fresh Adam at lr={lr:.8g}", flush=True)
         writer = csv.writer(file)
         writer.writerow(["epoch", "split", "metric", "value"])
         best = float("inf")
+        if resumed is not None:
+            previous_best = args.resume.with_name("best.pt")
+            source = args.resume
+            best = resumed["validation"]["loss/total"]
+            if previous_best.is_file() and previous_best != args.resume:
+                candidate = torch.load(previous_best, map_location="cpu", weights_only=True)
+                if (candidate["config"] == config and candidate["size"] == args.size
+                        and candidate["validation_ids"] == resumed["validation_ids"]
+                        and candidate["epoch"] <= resumed["epoch"]
+                        and candidate["validation"]["loss/total"] < best):
+                    best = candidate["validation"]["loss/total"]
+                    source = previous_best
+                del candidate
+            shutil.copyfile(source, args.output / "best.pt")
+            print(f"Continuing at epoch {start_epoch} through {args.epochs}", flush=True)
+            del resumed
         with SummaryWriter(log_dir=str(args.output / "tensorboard")) as tb:
-            for epoch in range(1, args.epochs + 1):
+            for epoch in range(start_epoch, args.epochs + 1):
                 for split, batches, opt in (("train", fit_loader, optimizer),
                                             ("validation", val_loader, None)):
-                    metrics = run_epoch(model, batches, references, device, config, tb, split, epoch, opt)
+                    metrics = run_epoch(model, batches, references, device, config, tb, split, epoch, opt,
+                                        bf16=args.bf16)
                     write_metrics(writer, tb, metrics, split, epoch)
                 file.flush()
                 tb.flush()
                 scheduler.step()
                 state = dict(model=model.state_dict(), config=config, size=args.size, epoch=epoch,
-                             validation=metrics, validation_ids=[row["Patient ID"] for row in validation])
-                torch.save(state, args.output / "last.pt")
+                             validation=metrics, validation_ids=[row["Patient ID"] for row in validation],
+                             optimizer=optimizer.state_dict(), scheduler=scheduler.state_dict(),
+                             total_epochs=args.epochs)
+                temporary = args.output / "checkpoint.tmp"
+                torch.save(state, temporary)
+                temporary.replace(args.output / "last.pt")
                 if metrics["loss/total"] < best:
                     best = metrics["loss/total"]
-                    torch.save(state, args.output / "best.pt")
+                    shutil.copyfile(args.output / "last.pt", temporary)
+                    temporary.replace(args.output / "best.pt")
     if not args.skip_probe:
         checkpoint = torch.load(args.output / "best.pt", map_location="cpu", weights_only=True)
         model.load_state_dict(checkpoint["model"])

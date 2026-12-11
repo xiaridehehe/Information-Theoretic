@@ -74,3 +74,70 @@ to the model in eval mode. `global_shared` is shaped `[exams, 512]`.
 `specific` and `shared` map `ax`, `sag` and `cor` to tensors of that same
 shape. `base_logits` and `final_logits` are shaped `[exams, 3]` in Abnormal,
 ACL Tear, Meniscus Tear order.
+# Stage 2 relation-aware ablations
+
+The four experiments below accept either a Global ResNet or a Pairwise ResNet
+Stage 1 checkpoint. They use the residual classifier and independent sigmoid
+cosine view gates from `residual_cosine`.
+
+| Experiment | Prototype distribution | Prototype discrimination |
+| --- | --- | --- |
+| `baseline` | V1 base distribution | Off |
+| `static_relation` | Training-set positive Phi with a learned gate | Off |
+| `dynamic_relation` | Static relation modulated by each patient's shared-head probabilities | Off |
+| `full` | Patient-adaptive relation | On |
+
+The three relation variants anchor the base means and rank the adjusted
+prototypes. They share the same explicit shared-head BCE supervision.
+The baseline uses the V1 loss. For a frozen label-free checkpoint, the
+downstream shared classifier is trained on cached features in all four
+experiments. To use the same fine-tuning policy as the original
+`residual_cosine` experiment, pass a YAML override with `freeze_stage1: false`.
+
+Run the eight experiments from PowerShell with a fresh output directory for each run.
+
+```powershell
+foreach ($backbone in 'global-resnet', 'pairwise-resnet') {
+    foreach ($variant in 'baseline', 'static_relation', 'dynamic_relation', 'full') {
+        python train_stage2.py --experiment $variant --stage1-checkpoint "runs/$backbone/best.pt" --output "runs/stage2-${backbone}-${variant}"
+    }
+}
+```
+
+Evaluate an experiment with its saved configuration and the original backbone checkpoint.
+
+```powershell
+python train_stage2.py --evaluate runs/stage2-global-resnet-full/best.pt --stage1-checkpoint runs/global-resnet/best.pt --output runs/stage2-global-resnet-full-test
+```
+
+| V2 YAML key | Default | Effect |
+| --- | --- | --- |
+| `relation_enabled` | `true` | Apply the relation-based distribution adjustment |
+| `relation_gate_enabled` | `true` | Multiply positive Phi by a learned sigmoid gate |
+| `patient_evidence_enabled` | `null` | Follow the experiment preset, or set a boolean override |
+| `detach_patient_evidence` | `true` | Stop gradients from the relation through predicted evidence |
+| `prototype_discrimination_enabled` | `null` | Follow the experiment preset, or set a boolean override |
+| `relation_alpha`, `relation_beta` | `0.1` each | Scale the mean and log-standard-deviation shifts |
+| `prototype_margin` | `0.2` | Scale the anchor-dependent discrimination margin |
+| `lambda_dis` | `0.1` | Weight prototype discrimination |
+| `lambda_base` | `1.0` | Weight explicit shared-head BCE in the three relation variants |
+
+For V1-equivalent outputs and loss within a relation experiment, set
+`relation_enabled: false`, `prototype_discrimination_enabled: false`, and
+`lambda_base: 0`. With the adjustment enabled, the five training samples use
+independent noise per patient and disease. Evaluation uses the adjusted means.
+Phi and ridge anchors are fitted on training data once and saved in the
+checkpoint. CSV and TensorBoard report Shared AUC, Final AUC, prototype shifts,
+and discrimination loss. Per-epoch NPZ files store global Phi and
+relation gates in `prototypes_*.npz`, patient relations in
+`*_relations.npz`, and view gates in `*_gates.npz`.
+
+Run the fast tensor and gradient checks with `python -m unittest -v test_stage2_v2`.
+
+Add `--fusion shared_concat` to any of the four ablations to feed the shared
+feature and the three gated view features directly into the final classifier.
+Use separate output directories for the two fusion modes. The default fusion
+is `residual`. Evaluation restores the fusion mode from the checkpoint.
+The three V2 variants continue to supervise the shared head in concatenation
+mode. The V1 concatenation baseline uses the original loss, so a fresh
+label-free shared head has no Shared AUC.

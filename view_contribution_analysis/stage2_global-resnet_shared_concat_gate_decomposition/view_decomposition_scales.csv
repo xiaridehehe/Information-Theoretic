@@ -1,0 +1,19 @@
+metric,disease,centered_rms,scale_defined
+weight,Abnormal,0.08750076145799289,True
+weight,ACL Tear,0.012495095865354635,True
+weight,Meniscus Tear,0.09340757392463155,True
+all,Abnormal,0.8591838046158041,True
+all,ACL Tear,1.6907248620314081,True
+all,Meniscus Tear,2.03836378427042,True
+specific,Abnormal,0.9866652953201859,True
+specific,ACL Tear,1.470130426707081,True
+specific,Meniscus Tear,0.9981542570492329,True
+ungated,Abnormal,1.1386193546700492,True
+ungated,ACL Tear,1.6807491415793459,True
+ungated,Meniscus Tear,1.2327125625704876,True
+forced_equal_gate_contribution,Abnormal,1.1386193546700492,True
+forced_equal_gate_contribution,ACL Tear,1.6807491415793459,True
+forced_equal_gate_contribution,Meniscus Tear,1.2327125625704876,True
+shapley,Abnormal,0.9853692135145734,True
+shapley,ACL Tear,1.5118001577910496,True
+shapley,Meniscus Tear,1.0200228105364244,True

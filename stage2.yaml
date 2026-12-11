@@ -13,3 +13,14 @@ feature_batch_size: 2
 workers: 2
 seed: 42
 backbone_learning_rate: 1.0e-5
+# Relation-aware experiments
+relation_enabled: true
+relation_gate_enabled: true
+patient_evidence_enabled: null
+detach_patient_evidence: true
+prototype_discrimination_enabled: null
+relation_alpha: 0.1
+relation_beta: 0.1
+prototype_margin: 0.2
+lambda_dis: 0.1
+lambda_base: 1.0

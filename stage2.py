@@ -40,8 +40,15 @@ class Stage2Model(nn.Module):
         if self.training:
             noise = torch.randn_like(mu.expand(self.prototype_samples, -1, -1))
             prototypes = (mu + sigma * noise).mean(dim=0)
+        logits, gates = self.classify(shared, specific, base_logits, prototypes)
+        scores = (F.normalize(shared - self.shared_mean, dim=-1, eps=self.eps)
+                  @ F.normalize(prototypes, dim=-1, eps=self.eps).T)
+        return dict(logits=logits, gates=gates, mu=mu, sigma=sigma, scores=scores)
+
+    def classify(self, shared, specific, base_logits, prototypes):
+        classes, dim = prototypes.shape[-2:]
         if self.gate_mode == "ones":
-            gates = specific.new_ones((specific.shape[0], mu.shape[0], specific.shape[1]))
+            gates = specific.new_ones((specific.shape[0], classes, specific.shape[1]))
         else:
             query, key = self.query(prototypes), self.key(specific)
             if self.gate_mode == "cosine":
@@ -49,19 +56,17 @@ class Stage2Model(nn.Module):
                 key = F.normalize(key, dim=-1, eps=self.eps)
                 association = 2.0 * (query @ key.transpose(1, 2))
             else:
-                association = query @ key.transpose(1, 2) / math.sqrt(mu.shape[-1])
+                association = query @ key.transpose(1, 2) / math.sqrt(dim)
             gates = association.sigmoid()
             if self.gate_mode == "sigmoid_softmax":
                 gates = gates.softmax(dim=-1)
         fused = (gates[..., None] * self.value(specific)[:, None]).flatten(start_dim=2)
         if self.classification == "shared_concat":
-            fused = torch.cat((fused, shared[:, None].expand(-1, mu.shape[0], -1)), dim=-1)
+            fused = torch.cat((fused, shared[:, None].expand(-1, classes, -1)), dim=-1)
         logits = torch.cat([head(fused[:, i]) for i, head in enumerate(self.heads)], dim=1)
-        scores = (F.normalize(shared - self.shared_mean, dim=-1, eps=self.eps)
-                  @ F.normalize(prototypes, dim=-1, eps=self.eps).T)
         if self.classification == "residual":
             logits = base_logits + logits
-        return dict(logits=logits, gates=gates, mu=mu, sigma=sigma, scores=scores)
+        return logits, gates
 
 
 @torch.no_grad()
