@@ -1,0 +1,252 @@
+epoch,split,metric,value
+40,test,loss/total,1.0307287557505636
+40,test,loss/raw/classification,1.0307287557505636
+40,test,auc/final/Abnormal,0.9709473684210527
+40,test,auc/final/ACL Tear,0.9559483726150393
+40,test,auc/final/Meniscus Tear,0.8515271493212668
+40,test,auc/final/Mean AUC,0.926140963452453
+40,test,auc/shared/Abnormal,0.8648421052631579
+40,test,auc/shared/ACL Tear,0.47025813692480356
+40,test,auc/shared/Meniscus Tear,0.8068438914027148
+40,test,auc/shared/Mean AUC,0.7139813778635588
+40,test,auc/specific/Abnormal,0.9410526315789474
+40,test,auc/specific/ACL Tear,0.9660493827160495
+40,test,auc/specific/Meniscus Tear,0.7531108597285068
+40,test,auc/specific/Mean AUC,0.8867376246745012
+40,test,semantic_match/saturated,0.0
+40,test,semantic_match/near_equal,0.013888888888888888
+40,test,attention/mean/Abnormal/ax/token_0,0.03268657997250557
+40,test,attention/mean/Abnormal/ax/token_1,0.26098617911338806
+40,test,attention/mean/Abnormal/ax/token_2,0.0055086808279156685
+40,test,attention/mean/Abnormal/ax/token_3,0.10730729252099991
+40,test,attention/mean/Abnormal/ax/token_4,0.5474256277084351
+40,test,attention/mean/Abnormal/ax/token_5,0.010138390585780144
+40,test,attention/mean/Abnormal/ax/token_6,0.024819036945700645
+40,test,attention/mean/Abnormal/ax/token_7,0.011128074489533901
+40,test,attention/disease_cosine/Abnormal/ACL Tear/ax,0.9511779546737671
+40,test,attention/disease_cosine/Abnormal/Meniscus Tear/ax,0.9887174367904663
+40,test,semantic_match/mean/Abnormal/ax,0.3887207806110382
+40,test,semantic_match/median/Abnormal/ax,0.34336188435554504
+40,test,semantic_match/std/Abnormal/ax,0.2115672081708908
+40,test,semantic_match/q25/Abnormal/ax,0.2041163519024849
+40,test,semantic_match/q75/Abnormal/ax,0.5811708271503448
+40,test,contribution/mean/Abnormal/ax,0.13342656195163727
+40,test,contribution/median/Abnormal/ax,3.136276660598014e-08
+40,test,contribution/std/Abnormal/ax,1.0635515451431274
+40,test,contribution/q25/Abnormal/ax,1.772663049334766e-11
+40,test,contribution/q75/Abnormal/ax,0.0001714086829451844
+40,test,attention_entropy/mean/Abnormal/ax,0.747111439704895
+40,test,attention_entropy/median/Abnormal/ax,0.7018598914146423
+40,test,attention_entropy/std/Abnormal/ax,0.520862340927124
+40,test,attention_entropy/q25/Abnormal/ax,0.2888024151325226
+40,test,attention_entropy/q75/Abnormal/ax,1.1561814546585083
+40,test,attention/mean/Abnormal/cor/token_0,0.06162348762154579
+40,test,attention/mean/Abnormal/cor/token_1,0.09554537385702133
+40,test,attention/mean/Abnormal/cor/token_2,0.049137454479932785
+40,test,attention/mean/Abnormal/cor/token_3,0.08445726335048676
+40,test,attention/mean/Abnormal/cor/token_4,0.49057409167289734
+40,test,attention/mean/Abnormal/cor/token_5,0.015804903581738472
+40,test,attention/mean/Abnormal/cor/token_6,0.11065832525491714
+40,test,attention/mean/Abnormal/cor/token_7,0.09219911694526672
+40,test,attention/disease_cosine/Abnormal/ACL Tear/cor,0.9791656136512756
+40,test,attention/disease_cosine/Abnormal/Meniscus Tear/cor,0.9864503145217896
+40,test,semantic_match/mean/Abnormal/cor,0.22936668992042542
+40,test,semantic_match/median/Abnormal/cor,0.1934824138879776
+40,test,semantic_match/std/Abnormal/cor,0.10028644651174545
+40,test,semantic_match/q25/Abnormal/cor,0.1621374487876892
+40,test,semantic_match/q75/Abnormal/cor,0.25965089350938797
+40,test,contribution/mean/Abnormal/cor,0.04105104133486748
+40,test,contribution/median/Abnormal/cor,3.76972897342398e-11
+40,test,contribution/std/Abnormal/cor,0.395449697971344
+40,test,contribution/q25/Abnormal/cor,-6.075223879520308e-08
+40,test,contribution/q75/Abnormal/cor,8.211509054945054e-07
+40,test,attention_entropy/mean/Abnormal/cor,1.4994734525680542
+40,test,attention_entropy/median/Abnormal/cor,1.5504438877105713
+40,test,attention_entropy/std/Abnormal/cor,0.2701694965362549
+40,test,attention_entropy/q25/Abnormal/cor,1.3503690958023071
+40,test,attention_entropy/q75/Abnormal/cor,1.7006624341011047
+40,test,attention/mean/Abnormal/sag/token_0,0.01577424444258213
+40,test,attention/mean/Abnormal/sag/token_1,0.06790896505117416
+40,test,attention/mean/Abnormal/sag/token_2,0.020240195095539093
+40,test,attention/mean/Abnormal/sag/token_3,0.06149731203913689
+40,test,attention/mean/Abnormal/sag/token_4,0.6499075293540955
+40,test,attention/mean/Abnormal/sag/token_5,0.10967270284891129
+40,test,attention/mean/Abnormal/sag/token_6,0.03151226416230202
+40,test,attention/mean/Abnormal/sag/token_7,0.04348674789071083
+40,test,attention/disease_cosine/Abnormal/ACL Tear/sag,0.9584491848945618
+40,test,attention/disease_cosine/Abnormal/Meniscus Tear/sag,0.9867716431617737
+40,test,semantic_match/mean/Abnormal/sag,0.5883066654205322
+40,test,semantic_match/median/Abnormal/sag,0.6506018042564392
+40,test,semantic_match/std/Abnormal/sag,0.2219347208738327
+40,test,semantic_match/q25/Abnormal/sag,0.40967798233032227
+40,test,semantic_match/q75/Abnormal/sag,0.7697999030351639
+40,test,contribution/mean/Abnormal/sag,0.381584107875824
+40,test,contribution/median/Abnormal/sag,8.103043569462898e-08
+40,test,contribution/std/Abnormal/sag,1.9997869729995728
+40,test,contribution/q25/Abnormal/sag,2.5618947241401457e-10
+40,test,contribution/q75/Abnormal/sag,0.0001855360096669756
+40,test,attention_entropy/mean/Abnormal/sag,0.8678696751594543
+40,test,attention_entropy/median/Abnormal/sag,0.7700644731521606
+40,test,attention_entropy/std/Abnormal/sag,0.5450863838195801
+40,test,attention_entropy/q25/Abnormal/sag,0.4380653351545334
+40,test,attention_entropy/q75/Abnormal/sag,1.190000593662262
+40,test,contribution/valid_pairs/Abnormal,90
+40,test,contribution/valid_ratio/Abnormal,0.25
+40,test,contribution/rank_agreement/Abnormal,0.7444444298744202
+40,test,contribution/rms/Abnormal,0.26123201847076416
+40,test,contribution/empty_branch_abs_mean/Abnormal,13.869295120239258
+40,test,prototype/cosine/Abnormal/ACL Tear,-0.7305562496185303
+40,test,prototype/cosine/Abnormal/Meniscus Tear,0.8346904516220093
+40,test,attention/mean/ACL Tear/ax/token_0,0.010524033568799496
+40,test,attention/mean/ACL Tear/ax/token_1,0.0018310999730601907
+40,test,attention/mean/ACL Tear/ax/token_2,0.0011123510776087642
+40,test,attention/mean/ACL Tear/ax/token_3,0.0425364188849926
+40,test,attention/mean/ACL Tear/ax/token_4,0.07580678164958954
+40,test,attention/mean/ACL Tear/ax/token_5,7.362653559539467e-05
+40,test,attention/mean/ACL Tear/ax/token_6,0.8148287534713745
+40,test,attention/mean/ACL Tear/ax/token_7,0.053286995738744736
+40,test,attention/disease_cosine/ACL Tear/Meniscus Tear/ax,0.9635388851165771
+40,test,semantic_match/mean/ACL Tear/ax,0.8896054029464722
+40,test,semantic_match/median/ACL Tear/ax,0.899509072303772
+40,test,semantic_match/std/ACL Tear/ax,0.03822646662592888
+40,test,semantic_match/q25/ACL Tear/ax,0.8842233419418335
+40,test,semantic_match/q75/ACL Tear/ax,0.911940723657608
+40,test,contribution/mean/ACL Tear/ax,1.0618503093719482
+40,test,contribution/median/ACL Tear/ax,0.2255258560180664
+40,test,contribution/std/ACL Tear/ax,2.6032040119171143
+40,test,contribution/q25/ACL Tear/ax,0.0011250575480517
+40,test,contribution/q75/ACL Tear/ax,1.5272402465343475
+40,test,attention_entropy/mean/ACL Tear/ax,0.5485319495201111
+40,test,attention_entropy/median/ACL Tear/ax,0.44447779655456543
+40,test,attention_entropy/std/ACL Tear/ax,0.4059586822986603
+40,test,attention_entropy/q25/ACL Tear/ax,0.23580048233270645
+40,test,attention_entropy/q75/ACL Tear/ax,0.8154008686542511
+40,test,attention/mean/ACL Tear/cor/token_0,0.08951666206121445
+40,test,attention/mean/ACL Tear/cor/token_1,0.050301264971494675
+40,test,attention/mean/ACL Tear/cor/token_2,0.043407414108514786
+40,test,attention/mean/ACL Tear/cor/token_3,0.1466427743434906
+40,test,attention/mean/ACL Tear/cor/token_4,0.29091566801071167
+40,test,attention/mean/ACL Tear/cor/token_5,0.007652900647372007
+40,test,attention/mean/ACL Tear/cor/token_6,0.14310471713542938
+40,test,attention/mean/ACL Tear/cor/token_7,0.22845856845378876
+40,test,attention/disease_cosine/ACL Tear/Meniscus Tear/cor,0.9551483988761902
+40,test,semantic_match/mean/ACL Tear/cor,0.3608893156051636
+40,test,semantic_match/median/ACL Tear/cor,0.31842732429504395
+40,test,semantic_match/std/ACL Tear/cor,0.1392095983028412
+40,test,semantic_match/q25/ACL Tear/cor,0.2560872435569763
+40,test,semantic_match/q75/ACL Tear/cor,0.43006958812475204
+40,test,contribution/mean/ACL Tear/cor,0.013414647430181503
+40,test,contribution/median/ACL Tear/cor,0.001027977094054222
+40,test,contribution/std/ACL Tear/cor,0.36240658164024353
+40,test,contribution/q25/ACL Tear/cor,-0.0638421168550849
+40,test,contribution/q75/ACL Tear/cor,0.12210621684789658
+40,test,attention_entropy/mean/ACL Tear/cor,1.7394752502441406
+40,test,attention_entropy/median/ACL Tear/cor,1.7543836832046509
+40,test,attention_entropy/std/ACL Tear/cor,0.08491501212120056
+40,test,attention_entropy/q25/ACL Tear/cor,1.6892155706882477
+40,test,attention_entropy/q75/ACL Tear/cor,1.7972495555877686
+40,test,attention/mean/ACL Tear/sag/token_0,0.14558535814285278
+40,test,attention/mean/ACL Tear/sag/token_1,0.026741573587059975
+40,test,attention/mean/ACL Tear/sag/token_2,0.03708227723836899
+40,test,attention/mean/ACL Tear/sag/token_3,0.08278434723615646
+40,test,attention/mean/ACL Tear/sag/token_4,0.1901922971010208
+40,test,attention/mean/ACL Tear/sag/token_5,0.006629417650401592
+40,test,attention/mean/ACL Tear/sag/token_6,0.3425253629684448
+40,test,attention/mean/ACL Tear/sag/token_7,0.16845941543579102
+40,test,attention/disease_cosine/ACL Tear/Meniscus Tear/sag,0.9808448553085327
+40,test,semantic_match/mean/ACL Tear/sag,0.44258594512939453
+40,test,semantic_match/median/ACL Tear/sag,0.41944098472595215
+40,test,semantic_match/std/ACL Tear/sag,0.15381430089473724
+40,test,semantic_match/q25/ACL Tear/sag,0.31726814806461334
+40,test,semantic_match/q75/ACL Tear/sag,0.5802942663431168
+40,test,contribution/mean/ACL Tear/sag,0.3350023031234741
+40,test,contribution/median/ACL Tear/sag,0.08894127607345581
+40,test,contribution/std/ACL Tear/sag,0.6343456506729126
+40,test,contribution/q25/ACL Tear/sag,-1.8795331016008276e-05
+40,test,contribution/q75/ACL Tear/sag,0.556937500834465
+40,test,attention_entropy/mean/ACL Tear/sag,1.3134087324142456
+40,test,attention_entropy/median/ACL Tear/sag,1.5744260549545288
+40,test,attention_entropy/std/ACL Tear/sag,0.6156613230705261
+40,test,attention_entropy/q25/ACL Tear/sag,0.864109605550766
+40,test,attention_entropy/q75/ACL Tear/sag,1.782974511384964
+40,test,contribution/valid_pairs/ACL Tear,231
+40,test,contribution/valid_ratio/ACL Tear,0.6416666666666667
+40,test,contribution/rank_agreement/ACL Tear,0.7922077775001526
+40,test,contribution/rms/ACL Tear,0.6702122092247009
+40,test,contribution/empty_branch_abs_mean/ACL Tear,4.2282209396362305
+40,test,prototype/cosine/ACL Tear/Meniscus Tear,-0.5369381904602051
+40,test,attention/mean/Meniscus Tear/ax/token_0,0.005048615392297506
+40,test,attention/mean/Meniscus Tear/ax/token_1,0.36345556378364563
+40,test,attention/mean/Meniscus Tear/ax/token_2,0.0013099395437166095
+40,test,attention/mean/Meniscus Tear/ax/token_3,0.014939681626856327
+40,test,attention/mean/Meniscus Tear/ax/token_4,0.413139671087265
+40,test,attention/mean/Meniscus Tear/ax/token_5,0.0002774852328002453
+40,test,attention/mean/Meniscus Tear/ax/token_6,0.20053914189338684
+40,test,attention/mean/Meniscus Tear/ax/token_7,0.0012897960841655731
+40,test,semantic_match/mean/Meniscus Tear/ax,0.4793621301651001
+40,test,semantic_match/median/Meniscus Tear/ax,0.49172383546829224
+40,test,semantic_match/std/Meniscus Tear/ax,0.16137881577014923
+40,test,semantic_match/q25/Meniscus Tear/ax,0.3296935185790062
+40,test,semantic_match/q75/Meniscus Tear/ax,0.6131415069103241
+40,test,contribution/mean/Meniscus Tear/ax,0.03488419950008392
+40,test,contribution/median/Meniscus Tear/ax,0.0001983642578125
+40,test,contribution/std/Meniscus Tear/ax,1.7204307317733765
+40,test,contribution/q25/Meniscus Tear/ax,-0.018326919758692384
+40,test,contribution/q75/Meniscus Tear/ax,0.2959313318133354
+40,test,attention_entropy/mean/Meniscus Tear/ax,0.470256507396698
+40,test,attention_entropy/median/Meniscus Tear/ax,0.33083999156951904
+40,test,attention_entropy/std/Meniscus Tear/ax,0.40501248836517334
+40,test,attention_entropy/q25/Meniscus Tear/ax,0.14047891646623611
+40,test,attention_entropy/q75/Meniscus Tear/ax,0.7517595291137695
+40,test,attention/mean/Meniscus Tear/cor/token_0,0.01628049835562706
+40,test,attention/mean/Meniscus Tear/cor/token_1,0.16379065811634064
+40,test,attention/mean/Meniscus Tear/cor/token_2,0.013591821305453777
+40,test,attention/mean/Meniscus Tear/cor/token_3,0.06952162832021713
+40,test,attention/mean/Meniscus Tear/cor/token_4,0.6114088296890259
+40,test,attention/mean/Meniscus Tear/cor/token_5,0.0006652629817835987
+40,test,attention/mean/Meniscus Tear/cor/token_6,0.11502949148416519
+40,test,attention/mean/Meniscus Tear/cor/token_7,0.00971181970089674
+40,test,semantic_match/mean/Meniscus Tear/cor,0.45518410205841064
+40,test,semantic_match/median/Meniscus Tear/cor,0.4533807039260864
+40,test,semantic_match/std/Meniscus Tear/cor,0.1817287802696228
+40,test,semantic_match/q25/Meniscus Tear/cor,0.3107265830039978
+40,test,semantic_match/q75/Meniscus Tear/cor,0.5963961482048035
+40,test,contribution/mean/Meniscus Tear/cor,-0.2660876214504242
+40,test,contribution/median/Meniscus Tear/cor,0.0014663522597402334
+40,test,contribution/std/Meniscus Tear/cor,1.6114637851715088
+40,test,contribution/q25/Meniscus Tear/cor,-0.0063046886352822185
+40,test,contribution/q75/Meniscus Tear/cor,0.09323595836758614
+40,test,attention_entropy/mean/Meniscus Tear/cor,0.9592226147651672
+40,test,attention_entropy/median/Meniscus Tear/cor,1.0009568929672241
+40,test,attention_entropy/std/Meniscus Tear/cor,0.3327843248844147
+40,test,attention_entropy/q25/Meniscus Tear/cor,0.7354279160499573
+40,test,attention_entropy/q75/Meniscus Tear/cor,1.2280869483947754
+40,test,attention/mean/Meniscus Tear/sag/token_0,0.04118289425969124
+40,test,attention/mean/Meniscus Tear/sag/token_1,0.06658784300088882
+40,test,attention/mean/Meniscus Tear/sag/token_2,0.016667556017637253
+40,test,attention/mean/Meniscus Tear/sag/token_3,0.08443481475114822
+40,test,attention/mean/Meniscus Tear/sag/token_4,0.45388755202293396
+40,test,attention/mean/Meniscus Tear/sag/token_5,0.040169235318899155
+40,test,attention/mean/Meniscus Tear/sag/token_6,0.24089863896369934
+40,test,attention/mean/Meniscus Tear/sag/token_7,0.056171368807554245
+40,test,semantic_match/mean/Meniscus Tear/sag,0.2360682487487793
+40,test,semantic_match/median/Meniscus Tear/sag,0.19507373869419098
+40,test,semantic_match/std/Meniscus Tear/sag,0.13522222638130188
+40,test,semantic_match/q25/Meniscus Tear/sag,0.12302187643945217
+40,test,semantic_match/q75/Meniscus Tear/sag,0.31502167135477066
+40,test,contribution/mean/Meniscus Tear/sag,0.1067505031824112
+40,test,contribution/median/Meniscus Tear/sag,0.0003251235175412148
+40,test,contribution/std/Meniscus Tear/sag,0.5866061449050903
+40,test,contribution/q25/Meniscus Tear/sag,-0.004402905935421586
+40,test,contribution/q75/Meniscus Tear/sag,0.08276341669261456
+40,test,attention_entropy/mean/Meniscus Tear/sag,1.1209880113601685
+40,test,attention_entropy/median/Meniscus Tear/sag,1.0482196807861328
+40,test,attention_entropy/std/Meniscus Tear/sag,0.3703135550022125
+40,test,attention_entropy/q25/Meniscus Tear/sag,0.8583776354789734
+40,test,attention_entropy/q75/Meniscus Tear/sag,1.392161339521408
+40,test,contribution/valid_pairs/Meniscus Tear,203
+40,test,contribution/valid_ratio/Meniscus Tear,0.5638888888888889
+40,test,contribution/rank_agreement/Meniscus Tear,0.49753695726394653
+40,test,contribution/rms/Meniscus Tear,0.2584993839263916
+40,test,contribution/empty_branch_abs_mean/Meniscus Tear,5.783492565155029
+40,test,loss/configured_classification,1.884029507637024

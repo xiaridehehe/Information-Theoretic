@@ -1,0 +1,34 @@
+absolute_contribution_threshold: 0.01
+backbone_learning_rate: 1.0e-05
+backbone_mode: finetune
+batch_size: 64
+contribution_ema_beta: 0.99
+contribution_ramp: 15
+contribution_rms_min: 0.01
+contribution_temperature: 0.5
+contribution_threshold: 0.1
+contribution_warmup: 5
+epochs: 100
+eps: 1.0e-08
+experiment: shapley_adaptive_rank
+feature_batch_size: 2
+lambda_anchor: 0.1
+lambda_cls: 1.0
+lambda_contrib: 0.1
+lambda_mask: 0
+lambda_rank: 0.1
+learning_rate: 0.0001
+prediction_mode: shared_concat
+prototype_samples: 5
+ranking_margin: 0.2
+ridge_gamma: 0.001
+seed: 42
+view_margin_max: 0.2
+workers: 2
+prototype_mode: A1_anchor_target_global
+clinical_prior:
+  Abnormal: [0.33, 0.33, 0.33]
+  ACL: [0.30, 0.60, 0.90]
+  Meniscus: [0.10, 0.60, 0.90]
+lambda_clinical: 0.1
+alpha: 0.5

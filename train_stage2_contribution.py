@@ -59,8 +59,8 @@ def compare_results(paths, output, bootstrap, seed):
     write_csv(output / "paired_auc_differences.csv", pairs)
 
 
-def settings(path, parser):
-    config = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
+def settings(path, parser, default_config=CONFIG):
+    config = yaml.safe_load(default_config.read_text(encoding="utf-8"))
     if path:
         override = yaml.safe_load(path.read_text(encoding="utf-8"))
         if not isinstance(override, dict) or override.keys() - config.keys():
@@ -104,6 +104,7 @@ def features(backbone, batches, device, live, ids):
 def run_epoch(model, backbone, batches, device, live, ids, diseases, output, split, epoch, optimizer=None):
     training = optimizer is not None
     model.train(training)
+    cross_attention = getattr(model, "architecture", None) == "intra_view_cross_attention"
     collected, sums, patients = {}, {}, []
     with torch.set_grad_enabled(training):
         for shared, specific, base, labels, batch_ids in features(backbone, batches, device, live, ids):
@@ -114,6 +115,8 @@ def run_epoch(model, backbone, batches, device, live, ids, diseases, output, spl
             else:
                 loss = F.binary_cross_entropy_with_logits(result["logits"], labels)
                 raw, weighted, extra = {"classification": loss}, {}, {}
+                if cross_attention:
+                    extra = model.evaluation_diagnostics(shared, base, labels, result)
             if not loss.isfinite():
                 raise FloatingPointError(f"Nonfinite {split} loss at epoch {epoch}")
             if training:
@@ -123,7 +126,16 @@ def run_epoch(model, backbone, batches, device, live, ids, diseases, output, spl
                        **{f"loss/weighted/{k}": v for k, v in weighted.items()}}
             for key, value in metrics.items():
                 sums[key] = sums.get(key, 0.) + value.item() * len(labels)
-            outputs = {k: result[k] for k in ("logits", "shared_only", "specific_only", "gates")}
+            outputs = {k: result[k] for k in ("logits", "shared_only", "specific_only")}
+            if cross_attention:
+                attention = result["attention"].detach()
+                entropy = -torch.special.xlogy(attention, attention).sum(dim=-1)
+                unit = F.normalize(result["attended"].detach(), dim=-1, eps=model.eps)
+                outputs.update(attention=attention, attention_entropy=entropy,
+                               rank_scores=result["rank_scores"],
+                               attended_disease_cosine=torch.einsum("bivd,bjvd->bijv", unit, unit))
+            else:
+                outputs["gates"] = result["gates"]
             for key, value in dict(outputs, labels=labels, **extra).items():
                 collected.setdefault(key, []).append(value.detach().float().cpu().numpy())
             patients.extend(batch_ids)
@@ -133,15 +145,29 @@ def run_epoch(model, backbone, batches, device, live, ids, diseases, output, spl
     for branch, key in (("final", "logits"), ("shared", "shared_only"), ("specific", "specific_only")):
         aucs[branch] = auc_by_label(data["labels"], data[key])
         metrics.update({f"auc/{branch}/{k}": v for k, v in aucs[branch].items()})
-    gates = data["gates"]
-    metrics["gate/saturated"] = float(((gates < .05) | (gates > .95)).mean())
-    metrics["gate/near_equal"] = float((np.ptp(gates, axis=-1) <= .05).mean())
+    score_name = "semantic_match" if cross_attention else "gate"
+    view_scores = data["rank_scores" if cross_attention else "gates"]
+    metrics[f"{score_name}/saturated"] = float(((view_scores < .05) | (view_scores > .95)).mean())
+    metrics[f"{score_name}/near_equal"] = float((np.ptp(view_scores, axis=-1) <= .05).mean())
     mu = model.mean_encoder(model.class_ids).detach().cpu()
     unit = F.normalize(mu, dim=1)
     cosine = (unit @ unit.T).numpy()
     for i, disease in enumerate(diseases):
+        if "online_hard_multipliers" in data:
+            for label, subset in ((1, "positive"), (0, "negative")):
+                values = data["online_hard_multipliers"][data["labels"][:, i] == label, i]
+                metrics[f"online_hard/mean_multiplier/{disease}/{subset}"] = (
+                    float(values.mean()) if len(values) else None)
         for j, plane in enumerate(PLANES):
-            for key, value in (("gate", gates), ("contribution", data.get("contribution"))):
+            series = [(score_name, view_scores), ("contribution", data.get("contribution"))]
+            if cross_attention:
+                series.append(("attention_entropy", data["attention_entropy"]))
+                for token, mean in enumerate(data["attention"][:, i, j].mean(axis=0)):
+                    metrics[f"attention/mean/{disease}/{plane}/token_{token}"] = float(mean)
+                for other in range(i + 1, len(diseases)):
+                    metrics[f"attention/disease_cosine/{disease}/{diseases[other]}/{plane}"] = float(
+                        data["attended_disease_cosine"][:, i, other, j].mean())
+            for key, value in series:
                 if value is not None:
                     vector = value[:, i, j]
                     for name, func in (("mean", np.mean), ("median", np.median), ("std", np.std),
@@ -174,24 +200,27 @@ def run_epoch(model, backbone, batches, device, live, ids, diseases, output, spl
     for disease in (*diseases, "Mean AUC"):
         print(f"  {disease:15} " + " ".join(f"{k}={format_score(v[disease])}" for k, v in aucs.items()), flush=True)
     for disease in diseases:
-        gate_summary = " ".join(f"{v}={metrics[f'gate/mean/{disease}/{v}']:.3f}" for v in PLANES)
+        gate_summary = " ".join(f"{v}={metrics[f'{score_name}/mean/{disease}/{v}']:.3f}" for v in PLANES)
         diagnostic = ""
         if "contribution" in data:
             phi = " ".join(f"{v}={metrics[f'contribution/mean/{disease}/{v}']:+.4f}" for v in PLANES)
             pair_count = metrics[f"contribution/valid_pairs/{disease}"]
             agreement = format_score(metrics[f"contribution/rank_agreement/{disease}"])
             diagnostic = f" | phi {phi} | pairs={pair_count} agreement={agreement}"
-        print(f"  {disease:15} gates {gate_summary}{diagnostic}", flush=True)
-    np.savez_compressed(output / f"{split}_{epoch:03d}_gates.npz", patient_ids=patients,
-                        classes=diseases, planes=PLANES, weights=gates, prototype_mu=mu.numpy(),
+        label = score_name if cross_attention else "gates"
+        print(f"  {disease:15} {label} {gate_summary}{diagnostic}", flush=True)
+    archive = "attention" if cross_attention else "gates"
+    legacy = {} if cross_attention else {"weights": view_scores}
+    np.savez_compressed(output / f"{split}_{epoch:03d}_{archive}.npz", patient_ids=patients,
+                        classes=diseases, planes=PLANES, prototype_mu=mu.numpy(), **legacy,
                         prototype_cosine=cosine, contribution_ema=model.contribution_ema.cpu().numpy(), **data)
     return metrics
 
 
-def main():
+def main(*, model_type=ContributionStage2, default_config=CONFIG, variant=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path)
-    parser.add_argument("--experiment", choices=(*EXPERIMENTS, *ALIASES))
+    parser.add_argument("--experiment", choices=(variant,) if variant else (*EXPERIMENTS, *ALIASES))
     parser.add_argument("--prediction-mode", choices=("shared_concat", "residual"))
     parser.add_argument("--backbone-mode", choices=("frozen", "finetune"))
     parser.add_argument("--data-root", type=Path, default=DEFAULT_DATA_ROOT)
@@ -205,7 +234,7 @@ def main():
     parser.add_argument("--bootstrap", type=int, default=1000)
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args()
-    config = settings(args.config, parser)
+    config = settings(args.config, parser, default_config)
     if args.compare_results:
         if len(args.compare_results) < 2 or args.bootstrap < 1:
             parser.error("--compare-results requires two or more test archives and a positive bootstrap count")
@@ -220,12 +249,14 @@ def main():
     fingerprint = digest.hexdigest()
     saved = torch.load(args.evaluate, map_location="cpu", weights_only=True) if args.evaluate else None
     if saved is not None:
+        if saved.get("variant") != variant:
+            parser.error("checkpoint belongs to a different Stage 2 training entrypoint")
         if saved["stage1_sha256"] != fingerprint or tuple(saved["classes"]) != DISEASES:
             parser.error("checkpoint requires the original Global-ResNet Stage 1 and MRNet label ordering")
         config = saved["config"]
     for key in ("experiment", "prediction_mode", "backbone_mode"):
         option = getattr(args, key)
-        if option is not None:
+        if option is not None and not (variant and key == "experiment"):
             option = ALIASES.get(option, option)
             if saved is not None and option != config[key]:
                 parser.error(f"--{key.replace('_', '-')} must match the checkpoint")
@@ -248,7 +279,7 @@ def main():
     size = reference["size"]
     backbone = DisentangleAdapter(reference, load_weights=saved is None).eval().requires_grad_(False).to(device)
     del reference
-    model = ContributionStage2(len(DISEASES), 512, config).to(device)
+    model = model_type(len(DISEASES), 512, config).to(device)
     train, test = split_records(read_records(args.metadata or args.data_root / "MRNet_Multilabel_Metadata.xlsx"))
     args.output.mkdir(parents=True, exist_ok=False)
     live = config["backbone_mode"] == "finetune"
@@ -286,10 +317,18 @@ def main():
     counts = {mode: len(DISEASES) * (512 * (4 if mode == "shared_concat" else 3) + 1)
               + (len(DISEASES) * 513 if mode == "residual" else 0)
               for mode in ("shared_concat", "residual")}
-    (args.output / "run_config.yaml").write_text(yaml.safe_dump(dict(config, input_size=size, head_parameters=counts)),
+    variant_info = {}
+    if variant:
+        variant_info = dict(variant=variant, architecture=model.architecture,
+                            added_parameters=sum(p.numel() for p in model.token_maps.parameters()),
+                            stage2_parameters=sum(p.numel() for p in model.parameters()))
+    (args.output / "run_config.yaml").write_text(yaml.safe_dump(dict(config, input_size=size, head_parameters=counts,
+                                                                   **variant_info)),
                                                  encoding="utf-8")
-    print(f"{config['experiment']} | {model.classification} | {config['backbone_mode']} | head parameters {counts}",
+    print(f"{variant or config['experiment']} | {model.classification} | {config['backbone_mode']} | head parameters {counts}",
           flush=True)
+    if variant:
+        print(f"Token maps add {variant_info['added_parameters']:,} parameters", flush=True)
     if saved is None:
         print("Each epoch evaluates the MRNet workbook test split and uses its Final Mean AUC to select best.pt.",
               flush=True)
@@ -315,9 +354,10 @@ def main():
                              contribution_ema=model.contribution_ema.cpu(), config=config,
                              optimizer=optimizer.state_dict(), scheduler=scheduler.state_dict(),
                              stage1_sha256=fingerprint, epoch=epoch, size=size, classes=DISEASES,
-                             planes=PLANES, gate_mode="dot", experiment=config["experiment"],
+                             planes=PLANES, gate_mode=model.architecture if variant else "dot",
+                             experiment=config["experiment"],
                              fusion=model.classification, validation=metrics,
-                             best_selection_metric="auc/final/Mean AUC")
+                             best_selection_metric="auc/final/Mean AUC", **variant_info)
                 torch.save(state, args.output / "last.pt")
                 score = metrics["auc/final/Mean AUC"]
                 if score is not None and score > best:

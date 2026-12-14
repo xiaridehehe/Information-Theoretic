@@ -1,0 +1,15 @@
+{
+  "checkpoint": "E:\\Program1\\Information-Theoretic\\runs\\global-resnet-contribution-E5-no-mask-CA-balanced_bce\\best.pt",
+  "patients": 120,
+  "threshold": 0.5,
+  "metrics": {
+    "Abn AUC": 0.9709473684210527,
+    "ACL AUC": 0.9559483726150393,
+    "Men AUC": 0.8515271493212668,
+    "Macro AUC": 0.926140963452453,
+    "mAP": 0.922892499339847,
+    "Macro F1": 0.8010093846264059,
+    "Micro F1": 0.8346055979643766,
+    "Micro AUC": 0.92171219374824
+  }
+}

@@ -1,0 +1,45 @@
+absolute_contribution_threshold: 0.01
+backbone_learning_rate: 1.0e-05
+backbone_mode: finetune
+batch_size: 64
+classification_loss: balanced_bce
+contribution_ema_beta: 0.99
+contribution_ramp: 15
+contribution_rms_min: 0.01
+contribution_temperature: 0.5
+contribution_threshold: 0.1
+contribution_warmup: 5
+epochs: 100
+eps: 1.0e-08
+experiment: shapley_adaptive_rank
+feature_batch_size: 2
+input_size: 256
+label_statistics:
+  ACL Tear:
+    negative: 922
+    positive: 208
+    w_negative: 0.6127982646420824
+    w_positive: 2.716346153846154
+  Abnormal:
+    negative: 217
+    positive: 913
+    w_negative: 2.6036866359447006
+    w_positive: 0.6188389923329682
+  Meniscus Tear:
+    negative: 733
+    positive: 397
+    w_negative: 0.7708049113233288
+    w_positive: 1.4231738035264483
+lambda_anchor: 0.1
+lambda_cls: 1.0
+lambda_contrib: 0.1
+lambda_mask: 0.0
+lambda_rank: 0.1
+learning_rate: 0.0001
+prediction_mode: shared_concat
+prototype_samples: 5
+ranking_margin: 0.2
+ridge_gamma: 0.001
+seed: 42
+view_margin_max: 0.2
+workers: 2
